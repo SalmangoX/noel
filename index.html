@@ -9,9 +9,14 @@
 <link rel="icon" href="art/cachet.webp">
 <link rel="preload" href="art/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="art/soie.webp" as="image">
-<link rel="stylesheet" href="salon.css?v=plume1"><link rel="stylesheet" href="atelier.css?v=snowbox1"><link rel="preload" href="art/flocon.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="salon.css?v=plume1"><link rel="stylesheet" href="atelier.css?v=holly3"><link rel="preload" href="art/flocon.webp" as="image" fetchpriority="high">
 <link rel="preload" href="art/nocturne.webp" as="image">
-<script type="module" src="noel.js?v=snowbox1"></script>
+<link rel="modulepreload" href="modules/generated-room-RTMZBSUQ.js" fetchpriority="low">
+<link rel="modulepreload" href="modules/chunk-FKWDLX3F.js" fetchpriority="low">
+<link rel="modulepreload" href="modules/chunk-YCPSZT4Z.js" fetchpriority="low">
+<link rel="modulepreload" href="modules/chunk-7WKUR6GC.js" fetchpriority="low">
+<link rel="modulepreload" href="modules/chunk-BGSN6SX3.js" fetchpriority="low">
+<script type="module" src="noel.js?v=holly3"></script>
 <style>
 #player{inset:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;align-items:stretch;grid-template-rows:auto 1fr auto;background:linear-gradient(150deg,#e8ccc3,#ffefdd 56%,#d2aaa4);overflow:hidden;animation:none}
 #playerStatus{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:18px}
@@ -56,7 +61,8 @@ body[data-page=player]>header{background:none;inset:max(15px,env(safe-area-inset
 <div id="giftLight" aria-hidden="true"></div>
 <div id="bloom"><svg class="gleam" aria-hidden="true" viewBox="-10 -12 20 24"><use href="#star"/></svg><svg class="gleam" aria-hidden="true" viewBox="-10 -12 20 24"><use href="#star"/></svg><svg class="gleam" aria-hidden="true" viewBox="-10 -12 20 24"><use href="#star"/></svg><svg class="gleam" aria-hidden="true" viewBox="-10 -12 20 24"><use href="#star"/></svg><svg class="gleam" aria-hidden="true" viewBox="-10 -12 20 24"><use href="#star"/></svg><canvas id="portrait" width="1066" height="1066" aria-hidden="true"></canvas></div>
 <div id="credit"><div class="edition">MY MELODY <span>✦</span> 50<sup>th</sup></div><h1 lang="ja"></h1><div class="cn"></div><p></p></div>
-<button id="retryGift" hidden>重新打开玩偶</button><button id="leave" class="frost"><svg><use href="#close"/></svg>回到树下</button>
+<div id="openingGift" role="status"><i aria-hidden="true">✦</i>正在加载玩偶与收藏卡</div>
+<button id="retryGift" hidden>加载未完成 · 重试</button><button id="leave" class="frost"><svg><use href="#close"/></svg>回到树下</button>
 </section>
 <section id="stationery" aria-label="圣诞贺卡">
 <div id="suite">
@@ -75,7 +81,7 @@ body[data-page=player]>header{background:none;inset:max(15px,env(safe-area-inset
   </div>
  </div>
  <button id="openLetter" class="inv-action">轻触火漆开启</button>
- <button id="enter" class="inv-action" hidden>进入圣诞小屋</button>
+ <button aria-live="polite" id="enter" class="inv-action" hidden>进入圣诞小屋</button>
 </div>
 </section>
 <section id="player" aria-label="雪湖圣诞唱片机" hidden>
@@ -85,9 +91,21 @@ body[data-page=player]>header{background:none;inset:max(15px,env(safe-area-inset
 <header>
 <button id="return" class="frost" hidden><svg><use href="#mail"/></svg>圣诞贺卡</button>
 <div id="marque" hidden><svg viewBox="-10 -10 20 20"><use href="#star"/></svg><span>冬青铃声</span></div>
+<button id="camera" class="frost roomOnly"><svg viewBox="0 0 24 24"><path d="M4 6h3l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>拍立得</button>
+<button id="openAR" class="frost roomOnly" aria-label="AR 放置圣诞树或唱片机"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></svg>AR</button>
 <button id="listen" class="frost"><svg><use href="#vinyl"/></svg><span>唱片机</span></button>
 <button id="dismiss" class="frost" hidden><svg><use href="#close"/></svg>返回</button>
 </header>
+<dialog id="quick" aria-labelledby="arTitle">
+ <button class="exitTool" aria-label="返回小屋">×</button>
+ <h2 id="arTitle">AR 放置</h2>
+ <div class="objects">
+  <a rel="ar" href="art/tree.usdz" aria-label="圣诞树 · 放在地面" data-item="圣诞树 · 地面"><img src="art/01.webp" loading="lazy" alt="圣诞树"></a>
+  <a rel="ar" href="album/case.usdz" aria-label="唱片机 · 放在桌面" data-item="唱片机 · 桌面"><img src="album/front.webp" loading="lazy" alt="唱片机"></a>
+ </div>
+ <p>在 iPhone 的 Safari 中轻点图片，选择「AR」。</p>
+</dialog>
+<dialog id="studio" aria-label="拍立得"><button class="exitTool" aria-label="关闭拍立得">×</button><p role="status">正在打开拍立得…</p></dialog>
 <div id="palette" hidden role="group" aria-label="信笺与唱片机配色">
 <button aria-label="冬青红" aria-pressed="true"></button><button aria-label="芭蕾粉" aria-pressed="false"></button><button aria-label="雪夜蓝" aria-pressed="false"></button><span id="tintName">冬青红</span>
 </div>

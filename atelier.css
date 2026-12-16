@@ -127,3 +127,46 @@ body[data-page=mail] header,body[data-page=player] header{justify-content:flex-e
 @media(max-height:690px){#credit p{margin-top:.5em}#credit h1{font-size:22px}}
 @media(max-height:540px) and (orientation:landscape){#case{--cx:29%;--cy:53%;--size:min(50vw,86dvh)}#credit{top:40%;left:74%;width:50%}#credit p{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#case *{transition:none!important;animation:none!important}}
+
+/* Keep motion on compositor layers while the scene initializes. */
+#stationery.lighting #greeting{overflow:hidden}
+.lighting #greeting:before,.lighting #greeting:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1}
+.lighting #greeting:after{background:linear-gradient(112deg,transparent 27%,#fff9d544 44%,#fffdef91 48%,#ffe39742 52%,transparent 70%);animation:shineCard 2.25s ease-in-out infinite}
+.lighting #greeting:before{background:radial-gradient(ellipse at 51% 71%,#ffda9188,transparent 41%);animation:glowCard 1.2s ease-in-out infinite alternate}
+#stationery.lighting #enter:before,#stationery.lighting #enter:after,#openingGift i{animation:twinkleWait 1.5s ease-in-out infinite;display:inline-block}
+#openingGift{pointer-events:none;position:absolute;top:max(16px,env(safe-area-inset-top));right:var(--edge);z-index:4;display:flex;align-items:center;gap:.65em;height:44px;padding:0 .9em;overflow:hidden;background:#fff9f1dd;border-radius:40px;color:var(--wine);font-size:clamp(12px,2.8vw,14px);letter-spacing:.04em;animation:sign .24s .23s both}
+#openingGift i{font:normal 17px Georgia;color:#b17b3b}
+#openingGift:after{content:"";position:absolute;bottom:4px;left:0;width:65%;height:1px;background:linear-gradient(90deg,transparent,#b67a39,transparent);animation:moveLight 1.45s ease-in-out infinite}
+#case:is(.shown,.failed,.returning) #openingGift{display:none}
+@keyframes shineCard{0%{transform:translate3d(-94%,0,0)}84%,100%{transform:translate3d(94%,0,0)}}
+@keyframes moveLight{from{transform:translateX(-100%)}to{transform:translateX(158%)}}
+@keyframes glowCard{from{opacity:.04}to{opacity:.72}}
+@keyframes twinkleWait{0%{transform:rotate(0) scale(.72);opacity:.5}50%{transform:rotate(90deg) scale(1.2);opacity:1}100%{transform:rotate(180deg) scale(.72);opacity:.5}}
+body:not([data-page=room]) .roomOnly{display:none}
+[data-page=room] header{gap:9px}
+[data-page=room] #return{margin-right:auto}
+@media(max-width:560px){
+ [data-page=room] header{left:10px;right:10px;gap:5px}
+ [data-page=room] header .frost{font-size:13px;padding:0 clamp(8px,2.5vw,14px);gap:5px;letter-spacing:.02em}
+ [data-page=room] header svg{width:17px;height:17px}
+}
+@media(max-width:365px){[data-page=room] #return svg,[data-page=room] #listen svg{display:none}}
+#studio,#quick{position:fixed;inset:0;margin:auto;padding:0;border:0;background:#fff4ea url(art/flocon.webp) center/cover;color:#6b2733;box-shadow:0 22px 95px #2808134d}
+#studio::backdrop,#quick::backdrop{background:#240d1abc}
+.exitTool{position:absolute;right:12px;top:max(12px,env(safe-area-inset-top));font:26px Georgia;width:44px;height:44px;z-index:2;border-radius:50%;background:#fff9f2aa}
+#quick{width:min(92vw,540px);border-radius:18px;background:#fff5e9 var(--texture);text-align:center;padding:24px 5px}
+#quick h2{font-size:21px;font-weight:400;letter-spacing:.12em;margin:4px auto 22px}
+#quick p{font-size:13px;margin:18px 4px 0}
+.objects{display:flex;gap:12px;padding:0 3%}
+.objects a{width:50%;color:inherit;text-decoration:none;display:block;font-size:14px}
+.objects a:after{content:attr(data-item);display:block;margin-top:10px}
+.objects img{display:block;width:100%;height:min(42vw,232px,46dvh);object-fit:cover;border-radius:11px}
+#studio{max-width:none;max-height:none;width:100%;height:100%;background:#f1ded1 var(--texture)}
+#studio p{position:absolute;inset:48% 0 auto;text-align:center;animation:glowCard .9s infinite alternate}
+#studio iframe{position:absolute;inset:0;width:100%;height:100%;border:0;visibility:hidden}
+#studio.live iframe{visibility:visible}
+#studio.live :is(p,button){display:none}
+@media(prefers-reduced-motion:reduce){.lighting #greeting:after,.lighting #greeting:before{display:none}#stationery.lighting #enter:before,#stationery.lighting #enter:after,#openingGift i,#openingGift:after,#studio p{animation:none}}
+#scene:not(.live) #status:not(:empty){background:#fff8edf0;padding:9px 14px;border-radius:30px;color:#6a1d2a;font-size:14px}
+#retryGift{background:#fff9f1eb;border-radius:24px;padding:0 12px;letter-spacing:0}
+@media(max-width:350px){#retryGift{font-size:12px}}
