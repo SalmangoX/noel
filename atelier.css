@@ -7,10 +7,10 @@ body[data-page=mail] header,body[data-page=player] header{justify-content:flex-e
 #env .fold,#env .pocket{background:var(--face);box-shadow:none}
 #env .pocket{clip-path:polygon(0 0,48% 70%,50% 71%,52% 70%,100% 0,100% 100%,0 100%)}
 #env .cover .flourish{font:400 2.22cqw/1.25 Georgia,serif;letter-spacing:.32em;margin:6.8cqw 0 1.7cqw;padding-left:.32em;color:#926238}
-#env .cover .script{font-size:10.2cqw;transform:translateX(.5cqw);color:#791d2b}
+#env .cover .script{font-size:10.2cqw;transform:translateX(.5cqw)}
 #env #seal{top:64%;width:18.8%}
-#env>.address{inset:auto auto 6.8% 50%;translate:-50% 0;width:max-content;font:italic 4.65cqw Georgia,serif;color:#713734;gap:1.9cqw}
-#env>.address .script{font:5.2cqw/1 Plume,cursive;letter-spacing:0}
+#env>.address{inset:auto auto 5.9% 50%;translate:-50% 0;width:max-content;font-size:5.65cqw;word-spacing:.09em;text-shadow:0 1px 0 #fff9}
+#env .cover .script,#env>.address{color:#791d2b}
 
 .letter h1{font-weight:400;font-size:min(13vw,7.7dvh,65px)}
 #leave.frost{background:none;color:#4f3633;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;font-size:14px;letter-spacing:.09em;padding:0 9px;border:0;border-radius:0}

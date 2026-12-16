@@ -50,8 +50,6 @@ header>*{pointer-events:auto}
 .cover .script{font-size:10.45cqw;line-height:1.26;color:var(--ink);text-shadow:0 1px 0 #fff9;transform:rotate(-2deg);padding-right:.75cqw}
 .flourish{display:flex;align-items:center;gap:1.4cqw;justify-content:center;margin:5.3cqw 0 1cqw;font:2.5cqw/1 Georgia,serif;color:#b57b3c}
 .flourish i{height:1px;width:6cqw;background:var(--brass)}
-.address{position:absolute;bottom:10.8%;left:50%;translate:-50%;font:italic 4.7cqw Georgia,serif;color:var(--ink);letter-spacing:.06em;text-shadow:0 1px 0 #fff9;display:flex;align-items:center;gap:2cqw}
-.address span{font:normal 2.65cqw "Songti SC",serif;letter-spacing:.22em}
 #env .peek{inset:4% 3%;background-color:var(--surface);box-shadow:0 0 0 1px #c09960;text-align:center;color:var(--ink);border:1.25cqw double transparent;outline:1px solid #c59256;outline-offset:-2.5cqw;opacity:0}
 .peek .script{margin-top:9%;font-size:9cqw}
 #seal{position:absolute;z-index:5;top:55.5%;left:50%;translate:-50% -50%;width:19%;aspect-ratio:1;border-radius:50%;filter:drop-shadow(1px 3px 2px #56150861) drop-shadow(3px 8px 4px #59190331);transform:rotate(6deg)}
@@ -183,8 +181,6 @@ header>*{pointer-events:auto}
  .letter{height:min(74dvh,137vw,650px)}
  .mailspace{width:min(86vw,625px)}
  #openLetter{top:calc(100% + 6dvh)}
- .address{font-size:5.5cqw}
- .address span{font-size:3.65cqw}
  #seal{width:21.5%}
  .cover .script{font-size:11.15cqw}
  #palette{bottom:max(var(--safe),5dvh)}
