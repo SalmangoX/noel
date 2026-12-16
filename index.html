@@ -9,9 +9,9 @@
 <link rel="icon" href="art/cachet.webp">
 <link rel="preload" href="art/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="art/soie.webp" as="image">
-<link rel="stylesheet" href="salon.css?v=plume1"><link rel="stylesheet" href="atelier.css?v=lake2"><link rel="preload" href="art/flocon.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="salon.css?v=plume1"><link rel="stylesheet" href="atelier.css?v=snowbox1"><link rel="preload" href="art/flocon.webp" as="image" fetchpriority="high">
 <link rel="preload" href="art/nocturne.webp" as="image">
-<script type="module" src="noel.js?v=coton1"></script>
+<script type="module" src="noel.js?v=snowbox1"></script>
 <style>
 #player{inset:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;align-items:stretch;grid-template-rows:auto 1fr auto;background:linear-gradient(150deg,#e8ccc3,#ffefdd 56%,#d2aaa4);overflow:hidden;animation:none}
 #playerStatus{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:18px}
@@ -52,7 +52,11 @@ body[data-page=player]>header{background:none;inset:max(15px,env(safe-area-inset
 <canvas id="world" tabindex="0" aria-label="拖动环视，双击复原，点门两侧的展示柜近看美乐蒂"></canvas>
 <div id="status" role="status"></div>
 </section>
-<section id="case" hidden aria-label="树下的礼物"><div id="pending" role="status"></div><button id="leave" class="frost"><svg><use href="#close"/></svg>回到树下</button>
+<section id="case" hidden aria-label="树下的礼物"><div id="wash"></div>
+<div id="giftLight" aria-hidden="true"></div>
+<div id="bloom"><svg class="gleam" aria-hidden="true" viewBox="-10 -12 20 24"><use href="#star"/></svg><svg class="gleam" aria-hidden="true" viewBox="-10 -12 20 24"><use href="#star"/></svg><svg class="gleam" aria-hidden="true" viewBox="-10 -12 20 24"><use href="#star"/></svg><svg class="gleam" aria-hidden="true" viewBox="-10 -12 20 24"><use href="#star"/></svg><svg class="gleam" aria-hidden="true" viewBox="-10 -12 20 24"><use href="#star"/></svg><canvas id="portrait" width="1066" height="1066" aria-hidden="true"></canvas></div>
+<div id="credit"><div class="edition">MY MELODY <span>✦</span> 50<sup>th</sup></div><h1 lang="ja"></h1><div class="cn"></div><p></p></div>
+<button id="retryGift" hidden>重新打开玩偶</button><button id="leave" class="frost"><svg><use href="#close"/></svg>回到树下</button>
 </section>
 <section id="stationery" aria-label="圣诞贺卡">
 <div id="suite">

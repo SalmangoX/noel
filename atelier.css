@@ -72,3 +72,58 @@ body[data-page=mail] header,body[data-page=player] header{justify-content:flex-e
 }
 
 #still[src$="-room.webp"]{object-fit:cover}
+/* The room remains behind the opened parcel. No second room canvas. */
+#scene.unwrapping{pointer-events:none}
+#scene.unwrapping .glint{visibility:hidden}
+#case{--size:min(103vw,65dvh,720px);--cx:50%;--cy:43%;isolation:isolate;color:var(--wine);background:transparent}
+#case iframe{position:absolute;inset:0;z-index:3;pointer-events:none;transition:opacity .16s ease}
+#case.shown iframe{pointer-events:auto}
+#case.returning iframe{transition:opacity .13s}
+#case #leave,#retryGift{z-index:5;color:var(--wine);height:44px;min-width:44px;top:max(16px,env(safe-area-inset-top));font-size:14px}
+#retryGift{position:absolute;right:var(--edge)}
+#wash,#giftLight,#bloom,#credit{pointer-events:none;position:absolute;opacity:0}
+#wash{inset:0;background:radial-gradient(ellipse at var(--cx) var(--cy),var(--ivory) 10%,transparent 65%),linear-gradient(140deg,var(--petal),var(--ivory) 32%,var(--blush) 88%);transition:opacity .47s}
+#wash:after{content:'';position:absolute;inset:0;background:var(--texture);opacity:.32}
+#giftLight{transform:translate(-50%,-50%);width:clamp(120px,32vmin,250px);aspect-ratio:1;background:radial-gradient(closest-side,#fffde1e3,#ffdda956 35%,transparent 88%);animation:light-up .74s ease both}
+@keyframes light-up{0%,100%{opacity:0;scale:.5}35%{opacity:1;scale:1.15}}
+#bloom{width:var(--size);height:var(--size);left:var(--cx);top:var(--cy);transform:translate(-50%,-50%);isolation:isolate}
+#bloom:before{content:'';position:absolute;inset:80% 19% 8%;background:radial-gradient(closest-side,#60253542,#7a3f4a0d 73%,transparent);opacity:0;transition:opacity .32s .25s}
+#bloom:after{content:'';position:absolute;inset:-2% 5% 7%;z-index:-1;background:radial-gradient(ellipse at center,#fffcf907 47%,#fff9eb80 66%,transparent 69%);mask-image:linear-gradient(0deg,transparent 22%,#000 88%);opacity:0;transition:opacity .5s .14s}
+#bloom #portrait{width:100%;height:100%;display:block;will-change:transform,opacity}
+#credit{left:var(--cx);top:calc(var(--cy) + var(--size)*.43);transform:translate(-50%,10px);text-align:center;width:100%;transition:opacity .31s .32s,transform .44s .32s}
+#credit .edition{font:12px Georgia,serif;letter-spacing:.23em;display:flex;align-items:center;gap:12px;justify-content:center}
+#credit .edition:before,#credit .edition:after{content:'';width:36px;height:1px;background:linear-gradient(90deg,transparent,#bd955b)}
+#credit .edition:after{rotate:180deg}
+#credit .edition span{color:#b18a47;font-size:11px}
+#credit sup{font-size:9px;letter-spacing:0;margin:-.55em 0 0 -12px}
+#credit h1{font:400 clamp(24px,4vmin,40px)/1.4 'Hiragino Mincho ProN','Yu Mincho','Songti SC',serif;letter-spacing:.09em;margin:.32em 0 .16em}
+#credit .cn{font-size:16px;letter-spacing:.4em;text-indent:.4em}
+#credit p{font-size:14px;opacity:.87;letter-spacing:.065em;margin-top:1em}
+#case.unfold:not(.returning) #wash{opacity:1}
+#case.unfold #bloom,#case.unfold:not(.returning) #bloom:before,#case.unfold:not(.returning) #bloom:after{opacity:1}
+#case.unfold.shown #bloom #portrait{visibility:hidden}
+#case.unfold:not(.returning):not(.on-card) #credit{opacity:1;transform:translate(-50%,0)}
+#case.returning #credit,#case.returning #bloom:before,#case.returning #bloom:after{transition-delay:0s;transition-duration:.15s}
+#case.returning #wash{transition-duration:.37s}
+#case.returning #giftLight{animation:none}
+#case.on-card #leave{background:none}
+#case.returning #leave{opacity:0;transition:opacity .1s}
+#case.returning:not(.packing) iframe{visibility:hidden}
+#case.packing #bloom{visibility:hidden}
+#case.packing iframe{transition:none}
+#case.shown iframe{transition:none}
+#case.unfold:not(.returning) #bloom:after{opacity:.42}
+#scene.live #still{visibility:hidden}
+#scene.live #world{transition:none}
+#case #wash:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 36% 74% at 84% 64%,#fffcf47d,transparent),linear-gradient(112deg,#ffffff56,transparent 26%,#ffffff48 41%,transparent 59%)}
+#case .gleam{position:absolute;pointer-events:none;width:min(13px,2.9vmin);height:auto;aspect-ratio:.72;color:#c08b45;filter:drop-shadow(0 0 4px #fff6bb);opacity:0}
+#case.unfold:not(.returning) .gleam{animation:glimmer .8s .42s ease-out forwards}
+#case .gleam:nth-child(1){top:21%;left:23%;scale:.7}
+#case .gleam:nth-child(2){top:25%;left:20%}
+#case .gleam:nth-child(3){top:17%;right:26%;scale:.92}
+#case .gleam:nth-child(4){top:15%;right:31%;scale:.48}
+#case .gleam:nth-child(5){bottom:23%;right:14%;scale:.62}
+@keyframes glimmer{0%{opacity:0;transform:scale(.3)}38%{opacity:1;transform:scale(1.15)}100%{opacity:.72;transform:scale(.88)}}
+@media(max-height:690px){#credit p{margin-top:.5em}#credit h1{font-size:22px}}
+@media(max-height:540px) and (orientation:landscape){#case{--cx:29%;--cy:53%;--size:min(50vw,86dvh)}#credit{top:40%;left:74%;width:50%}#credit p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#case *{transition:none!important;animation:none!important}}
