@@ -9,8 +9,9 @@
 <link rel="icon" href="art/cachet.webp">
 <link rel="preload" href="art/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="art/soie.webp" as="image">
-<link rel="stylesheet" href="salon.css?v=plume1"><link rel="stylesheet" href="atelier.css?v=plume1"><link rel="preload" href="art/verge.webp" as="image">
-<script type="module" src="noel.js?v=07c"></script>
+<link rel="stylesheet" href="salon.css?v=plume1"><link rel="stylesheet" href="atelier.css?v=lake2"><link rel="preload" href="art/flocon.webp" as="image" fetchpriority="high">
+<link rel="preload" href="art/nocturne.webp" as="image">
+<script type="module" src="noel.js?v=lake2"></script>
 <style>
 #player{inset:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;align-items:stretch;grid-template-rows:auto 1fr auto;background:linear-gradient(150deg,#e8ccc3,#ffefdd 56%,#d2aaa4);overflow:hidden;animation:none}
 #playerStatus{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:18px}
@@ -54,29 +55,24 @@ body[data-page=player]>header{background:none;inset:max(15px,env(safe-area-inset
 <section id="case" hidden aria-label="树下的礼物"><div id="pending" role="status"></div><button id="leave" class="frost"><svg><use href="#close"/></svg>回到树下</button>
 </section>
 <section id="stationery" aria-label="圣诞贺卡">
-<div class="mailspace">
-<div id="env">
-<div class="lining paper"></div>
-<div class="cover">
-<div class="fold paper"><div class="flourish" aria-hidden="true"><i></i>✦<i></i></div><div class="script">Joyeux Noël</div>
-</div><div class="inside paper"></div></div>
-<div class="peek paper"><div class="script">Joyeux Noël</div></div>
-<div class="folds paper"></div>
-<div class="pocket paper"></div>
-<div class="address script">To dyi1</div>
-<button id="seal" aria-label="揭开美乐蒂火漆，拆开圣诞贺卡"><img src="art/cachet.webp" alt="" draggable="false"><i></i></button>
+<div id="suite">
+ <div id="post">
+  <div class="mailer paperback" aria-hidden="true"><div class="openfold"></div></div>
+  <article id="greeting" aria-label="dyi1 的圣诞贺卡" aria-hidden="true">
+   <img src="art/nocturne.webp" alt="雪湖小镇，冬青花美乐蒂乘着礼物雪橇" draggable="false">
+   <h1 class="script">Joyeux Noël</h1>
+   <div class="dedication script">To dyi1</div>
+  </article>
+  <div class="mailer face">
+   <div class="pouch"></div>
+   <div class="paperflap"><div class="lidface"><div class="script">Joyeux Noël</div></div></div>
+   <div class="signature script">To dyi1</div>
+   <button id="seal" aria-label="揭开美乐蒂火漆，拆开圣诞贺卡"><img src="art/cachet.webp" alt="" draggable="false"><i></i></button>
+  </div>
+ </div>
+ <button id="openLetter" class="inv-action">轻触火漆开启</button>
+ <button id="enter" class="inv-action" hidden>进入圣诞小屋</button>
 </div>
-<button id="openLetter">轻触火漆开启</button>
-</div>
-</section>
-<section id="greeting" aria-label="dyi1 的圣诞贺卡" hidden>
-<article class="letter paper">
-<div class="lineborder"></div>
-
-<div class="plate"><img src="art/holly.webp" alt="佩戴冬青白花的美乐蒂"><svg viewBox="0 0 300 90"><use href="#sprig"/></svg></div>
-<h1 class="script">Joyeux Noël</h1>
-<button class="primary" id="enter">进入</button>
-</article>
 </section>
 <section id="player" aria-label="雪湖圣诞唱片机" hidden>
 <div id="playerStatus" role="status">正在打开唱片机…</div>
