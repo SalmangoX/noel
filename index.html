@@ -10,8 +10,16 @@
 <link rel="preload" href="art/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="art/soie.webp" as="image">
 <link rel="stylesheet" href="salon.css"><link rel="stylesheet" href="atelier.css"><link rel="preload" href="art/verge.webp" as="image">
-<script type="module" src="noel.js"></script>
-</head>
+<script type="module" src="noel.js?v=07c"></script>
+<style>
+#player{inset:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;align-items:stretch;grid-template-rows:auto 1fr auto;background:linear-gradient(150deg,#e8ccc3,#ffefdd 56%,#d2aaa4);overflow:hidden;animation:none}
+#playerStatus{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:18px}
+body[data-page=player]>header{background:none;inset:max(15px,env(safe-area-inset-top)) max(4vw,env(safe-area-inset-right)) auto auto;padding:0}
+#dismiss{font:14px/1.3 "Songti SC",serif;min-height:40px;background:#fff6ea88;box-shadow:none;border:1px solid #874a423d;letter-spacing:0;padding:0 14px;gap:5px}
+#dismiss svg{height:15px;width:15px}
+@media(max-width:380px){#dismiss{padding:0 10px}}
+@media(max-height:540px) and (orientation:landscape){#player{grid-template-rows:1fr auto}}
+</style></head>
 <body data-page="mail" data-tint="0">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <linearGradient id="leafgold" x1="0" x2=".8" y1=".1" y2=".95"><stop stop-color="#8e501f"/><stop offset=".35" stop-color="#dfb572"/><stop offset=".58" stop-color="#946033"/><stop offset=".84" stop-color="#f2ce8d"/><stop offset="1" stop-color="#986035"/></linearGradient>
@@ -70,32 +78,8 @@
 <button class="primary" id="enter">进入</button>
 </article>
 </section>
-<section id="player" aria-label="冬青唱片机" hidden>
-<div class="musicLayout">
-<div class="column">
-<div class="turntable">
-<div class="deck paper">
-<div class="bolt b1"></div><div class="bolt b2"></div><div class="bolt b3"></div><div class="bolt b4"></div>
-<svg class="inlay" viewBox="0 0 120 100" aria-hidden="true"><use class="bowMotif" href="#ribbon" transform="translate(60 43) scale(1.17)"/><use class="snowMotif" href="#crystal" transform="translate(60 49) scale(1.38)"/><g class="leafMotif"><use href="#stem" transform="translate(58 90) rotate(-19) scale(.88)"/><use href="#stem" transform="translate(53 85) scale(-.58 .58) rotate(-43)"/></g></svg><div class="brand script crest-etch">dyi1</div>
-<div class="platter"></div>
-<button id="disc" aria-label="播放唱片"><span class="spinning"><span class="label"><img id="album" alt=""></span></span><span class="reflex"></span><i class="pin"></i></button>
-<div class="rest"></div><div class="arm"><div class="balance"></div><div class="rod"></div><div class="stylus"></div><div class="mount"><i></i></div></div>
-<button id="switch" aria-label="启动唱片机"><span></span></button>
-</div></div>
-<div class="now"><h2 id="song" aria-live="polite"></h2><div id="artist"></div></div>
-<div id="seek"><time>0:00</time><input type="range" id="progress" min="0" max="1000" value="0" aria-label="歌曲进度"><time>0:00</time></div>
-<div class="transport">
-<button id="prior" aria-label="上一首"><svg><use href="#prev"/></svg></button>
-<button id="toggle" aria-label="播放"><svg><use href="#play"/></svg></button>
-<button id="after" aria-label="下一首"><svg><use href="#next"/></svg></button>
-</div>
-</div>
-<div class="songbook paper">
-<div class="bookheader"><h2 class="script">Musique de Noël</h2><div>圣 诞 曲 集</div></div>
-<ol id="records"></ol>
-<button id="creditsBtn">录音与授权</button>
-</div>
-</div>
+<section id="player" aria-label="雪湖圣诞唱片机" hidden>
+<div id="playerStatus" role="status">正在打开唱片机…</div>
 </section>
 </main>
 <header>
@@ -107,6 +91,5 @@
 <div id="palette" hidden role="group" aria-label="信笺与唱片机配色">
 <button aria-label="冬青红" aria-pressed="true"></button><button aria-label="芭蕾粉" aria-pressed="false"></button><button aria-label="雪夜蓝" aria-pressed="false"></button><span id="tintName">冬青红</span>
 </div>
-<dialog id="credits" class="paper"><form method="dialog"><button class="frost" aria-label="关闭"><svg><use href="#close"/></svg></button></form><h2>录音与授权</h2><ol></ol></dialog>
 <noscript>请启用 JavaScript 打开圣诞贺卡。</noscript>
 </body></html>
