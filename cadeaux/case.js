@@ -14,7 +14,7 @@
  };
  const draw=()=>{
    frame=0;
-   if(solo)window.drawDoll?.(angle,tracking?560:Math.min(1230,Math.round(Math.max(840,canvas.clientWidth*2))));
+   if(solo)window.drawDoll?.(angle,tracking?420:Math.min(1230,Math.round(Math.max(840,canvas.clientWidth*2))));
  };
  function request(){if(!frame)frame=requestAnimationFrame(draw)}
  function reset(){angle=window.startDoll??0;request()}
@@ -32,7 +32,7 @@
  function swap(){
    solo=!solo;body.classList.toggle('solo',solo);
    change.textContent=solo?'查看收藏卡':'看玩偶';
-   if(solo){el('faceA').click();reset()}
+   if(solo){reset()}
    else{
      if(el('turnCard').getAttribute('aria-pressed')==='true')el('turnCard').click();
      window.drawDoll?.(angle);window.dispatchEvent(new Event('resize'))

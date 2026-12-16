@@ -9,14 +9,14 @@
 <link rel="icon" href="art/cachet.webp">
 <link rel="preload" href="art/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="art/soie.webp" as="image">
-<link rel="stylesheet" href="salon.css?v=plume1"><link rel="stylesheet" href="atelier.css?v=holly3"><link rel="preload" href="art/flocon.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="salon.css?v=plume1"><link rel="stylesheet" href="atelier.css?v=glisse1"><link rel="preload" href="art/flocon.webp" as="image" fetchpriority="high">
 <link rel="preload" href="art/nocturne.webp" as="image">
-<link rel="modulepreload" href="modules/generated-room-RTMZBSUQ.js" fetchpriority="low">
+<link rel="modulepreload" href="modules/generated-room-6CAXXWVV.js" fetchpriority="low">
 <link rel="modulepreload" href="modules/chunk-FKWDLX3F.js" fetchpriority="low">
 <link rel="modulepreload" href="modules/chunk-YCPSZT4Z.js" fetchpriority="low">
 <link rel="modulepreload" href="modules/chunk-7WKUR6GC.js" fetchpriority="low">
 <link rel="modulepreload" href="modules/chunk-BGSN6SX3.js" fetchpriority="low">
-<script type="module" src="noel.js?v=holly3"></script>
+<script type="module" src="noel.js?v=glisse1"></script>
 <style>
 #player{inset:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;align-items:stretch;grid-template-rows:auto 1fr auto;background:linear-gradient(150deg,#e8ccc3,#ffefdd 56%,#d2aaa4);overflow:hidden;animation:none}
 #playerStatus{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:18px}
@@ -70,6 +70,11 @@ body[data-page=player]>header{background:none;inset:max(15px,env(safe-area-inset
   <div class="mailer paperback" aria-hidden="true"><div class="openfold"></div></div>
   <article id="greeting" aria-label="dyi1 的圣诞贺卡" aria-hidden="true">
    <img src="art/nocturne.webp" alt="雪湖小镇，冬青花美乐蒂乘着礼物雪橇" draggable="false">
+   <div id="winterLights" aria-hidden="true">
+     <div id="flurries"></div>
+     <b style="left:45%;top:61.5%"></b><b style="left:57%;top:60.6%"></b><b style="left:68.5%;top:60.9%"></b><b style="left:77.5%;top:71%"></b><b style="left:82.4%;top:69.7%"></b>
+     <em class="north">✦</em>
+   </div>
    <h1 class="script">Joyeux Noël</h1>
    <div class="dedication script">To dyi1</div>
   </article>
@@ -81,6 +86,12 @@ body[data-page=player]>header{background:none;inset:max(15px,env(safe-area-inset
   </div>
  </div>
  <button id="openLetter" class="inv-action">轻触火漆开启</button>
+ <div class="route" aria-hidden="true">
+    <div class="trail"><i></i><i></i><i></i><i></i><i></i></div>
+    <svg id="sled" viewBox="0 0 44 32" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M3 7q6-3 8 8h21l4-4q6-3 5 2c0 2-3 2-4 1l-5 8H11L6 9Q1 11 3 7Z" fill="#932638"/><path d="m15 22-2 5m16-5 2 5M6 27h28q8 0 7-5"/><rect x="14" y="6" width="12" height="9" fill="#ffe4af"/><path d="M20 15V6c4-10 10-2 1 0-8-1-5-8-1 0"/>
+    </svg>
+   </div>
  <button aria-live="polite" id="enter" class="inv-action" hidden>进入圣诞小屋</button>
 </div>
 </section>
@@ -100,8 +111,8 @@ body[data-page=player]>header{background:none;inset:max(15px,env(safe-area-inset
  <button class="exitTool" aria-label="返回小屋">×</button>
  <h2 id="arTitle">AR 放置</h2>
  <div class="objects">
-  <a rel="ar" href="art/tree.usdz" aria-label="圣诞树 · 放在地面" data-item="圣诞树 · 地面"><img src="art/01.webp" loading="lazy" alt="圣诞树"></a>
-  <a rel="ar" href="album/case.usdz" aria-label="唱片机 · 放在桌面" data-item="唱片机 · 桌面"><img src="album/front.webp" loading="lazy" alt="唱片机"></a>
+  <a rel="ar" href="art/noel-holly.usdz" aria-label="圣诞树 · 放在地面" data-item="圣诞树 · 地面"><img src="art/01.webp" loading="lazy" alt="圣诞树"></a>
+  <a rel="ar" href="album/coffret-holly.usdz" aria-label="唱片机 · 放在桌面" data-item="唱片机 · 桌面"><img src="album/front.webp" loading="lazy" alt="唱片机"></a>
  </div>
  <p>在 iPhone 的 Safari 中轻点图片，选择「AR」。</p>
 </dialog>
