@@ -9,14 +9,14 @@
 <link rel="icon" href="art/cachet.webp">
 <link rel="preload" href="art/great-vibes-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="art/soie.webp" as="image">
-<link rel="stylesheet" href="salon.css?v=plume1"><link rel="stylesheet" href="atelier.css?v=nacre2"><link rel="preload" href="art/flocon.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="salon.css?v=plume1"><link rel="stylesheet" href="atelier.css?v=givre1"><link rel="preload" href="art/flocon.webp" as="image" fetchpriority="high">
 <link rel="preload" href="art/nocturne.webp" as="image">
-<link rel="modulepreload" href="modules/generated-room-LCF2D52W.js" fetchpriority="low">
+<link rel="modulepreload" href="modules/generated-room-E6GEPN47.js" fetchpriority="low">
 <link rel="modulepreload" href="modules/chunk-FKWDLX3F.js" fetchpriority="low">
 <link rel="modulepreload" href="modules/chunk-YCPSZT4Z.js" fetchpriority="low">
 <link rel="modulepreload" href="modules/chunk-7WKUR6GC.js" fetchpriority="low">
 <link rel="modulepreload" href="modules/chunk-BGSN6SX3.js" fetchpriority="low">
-<script type="module" src="noel.js?v=nacre2"></script>
+<script type="module" src="noel.js?v=givre1"></script>
 <style>
 #player{inset:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);justify-content:stretch;align-items:stretch;grid-template-rows:auto 1fr auto;background:linear-gradient(150deg,#e8ccc3,#ffefdd 56%,#d2aaa4);overflow:hidden;animation:none}
 #playerStatus{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:18px}
@@ -59,9 +59,13 @@ body[data-page=player]>header{background:none;inset:max(15px,env(safe-area-inset
 </section>
 <section id="case" hidden aria-label="树下的礼物"><div id="wash"></div>
 <div id="giftLight" aria-hidden="true"></div>
-<div id="bloom"><svg class="gleam" aria-hidden="true" viewBox="-10 -12 20 24"><use href="#star"/></svg><svg class="gleam" aria-hidden="true" viewBox="-10 -12 20 24"><use href="#star"/></svg><svg class="gleam" aria-hidden="true" viewBox="-10 -12 20 24"><use href="#star"/></svg><svg class="gleam" aria-hidden="true" viewBox="-10 -12 20 24"><use href="#star"/></svg><svg class="gleam" aria-hidden="true" viewBox="-10 -12 20 24"><use href="#star"/></svg><canvas id="portrait" width="1066" height="1066" aria-hidden="true"></canvas></div>
+<div id="bloom"><svg class="gleam" aria-hidden="true" viewBox="-10 -12 20 24"><use href="#star"/></svg><svg class="gleam" aria-hidden="true" viewBox="-10 -12 20 24"><use href="#star"/></svg><svg class="gleam" aria-hidden="true" viewBox="-10 -12 20 24"><use href="#star"/></svg><svg class="gleam" aria-hidden="true" viewBox="-10 -12 20 24"><use href="#star"/></svg><svg class="gleam" aria-hidden="true" viewBox="-10 -12 20 24"><use href="#star"/></svg><canvas id="portrait" width="1066" height="1066" aria-hidden="true"></canvas><canvas id="rime" width="720" height="720" aria-hidden="true"></canvas></div>
 <div id="credit"><div class="edition">MY MELODY <span>✦</span> 50<sup>th</sup></div><h1 lang="ja"></h1><div class="cn"></div><p></p></div>
-<div id="openingGift" role="status"><span class="rays" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i></span>正在加载玩偶</div>
+<div id="openingGift" role="status"><span class="rays" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i></span>薄霜正在融化</div>
+<div id="discover">
+<div id="turnHint">↔　轻拖转动玩偶</div>
+<button id="collectGift"><span><img alt=""><img alt=""></span>查看收藏卡 <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" fill="none" stroke-width="1.4"/></svg></button></div>
+<div id="cardProof"><img alt="收藏卡正面"><span role="status">正在展开立体卡片…</span></div>
 <button id="retryGift" hidden>加载未完成 · 重试</button><button id="leave" class="frost"><svg><use href="#close"/></svg>回到树下</button>
 </section>
 <section id="stationery" aria-label="圣诞贺卡">

@@ -76,3 +76,10 @@ body:before{position:fixed;inset:0;content:'';background:url(../paper.svg);opaci
  .collect.bound .volume{background:transparent;transform:translateZ(0)}
  .collect .cc-side .glaze{box-shadow:none}
 }
+body.nuage #pose,body.nuage #turnCard,body.nuage #cc-hint,body.nuage #edge-ui{display:none!important}
+body.nuage #cc-switch{gap:12px}
+body.nuage #cc-switch button{min-height:44px;padding:10px 19px;border-radius:30px;font-size:14px;gap:6px}
+body.nuage #cc-switch #cc-motion:not([hidden]){display:inline-flex;align-items:center;color:var(--wine);background:var(--ivory);border:1px solid color-mix(in srgb,var(--wine) 24%,transparent)}
+body.nuage #cc-switch #cc-motion[aria-pressed=true]{color:var(--ivory);background:var(--wine)}
+body.nuage #cc-motion[hidden]{display:none!important}
+body.nuage .cc-fine{margin:7px auto;color:var(--wine);font-size:13px}

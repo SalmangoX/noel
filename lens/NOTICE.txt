@@ -1,0 +1,5 @@
+MediaPipe Tasks Vision 0.10.21, WebAssembly runtime and BlazeFace short range (float16, version 1).
+Copyright The MediaPipe Authors. Apache License 2.0, see LICENSE.txt.
+https://github.com/google-ai-edge/mediapipe
+https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite
+worker.js bundles the detector with a local frame-processing adapter. The model and runtime files are unmodified.
