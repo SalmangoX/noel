@@ -130,13 +130,6 @@ body[data-page=mail] header,body[data-page=player] header{justify-content:flex-e
 
 /* Keep motion on compositor layers while the scene initializes. */
 #stationery.lighting #greeting{overflow:hidden}
-.lighting #greeting:before,.lighting #greeting:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1}
-.lighting #greeting:after{background:linear-gradient(112deg,transparent 27%,#fff9d544 44%,#fffdef91 48%,#ffe39742 52%,transparent 70%);animation:shineCard 2.25s ease-in-out infinite}
-.lighting #greeting:before{background:radial-gradient(ellipse at 51% 71%,#ffda9188,transparent 41%);animation:glowCard 1.2s ease-in-out infinite alternate}
-#stationery.lighting #enter:before,#stationery.lighting #enter:after,#openingGift i{animation:twinkleWait 1.5s ease-in-out infinite;display:inline-block}
-#openingGift{pointer-events:none;position:absolute;top:max(16px,env(safe-area-inset-top));right:var(--edge);z-index:4;display:flex;align-items:center;gap:.65em;height:44px;padding:0 .9em;overflow:hidden;background:#fff9f1dd;border-radius:40px;color:var(--wine);font-size:clamp(12px,2.8vw,14px);letter-spacing:.04em;animation:sign .24s .23s both}
-#openingGift i{font:normal 17px Georgia;color:#b17b3b}
-#openingGift:after{content:"";position:absolute;bottom:4px;left:0;width:65%;height:1px;background:linear-gradient(90deg,transparent,#b67a39,transparent);animation:moveLight 1.45s ease-in-out infinite}
 #case:is(.shown,.failed,.returning) #openingGift{display:none}
 @keyframes shineCard{0%{transform:translate3d(-94%,0,0)}84%,100%{transform:translate3d(94%,0,0)}}
 @keyframes moveLight{from{transform:translateX(-100%)}to{transform:translateX(158%)}}
@@ -170,20 +163,44 @@ body:not([data-page=room]) .roomOnly{display:none}
 #scene:not(.live) #status:not(:empty){background:#fff8edf0;padding:9px 14px;border-radius:30px;color:#6a1d2a;font-size:14px}
 #retryGift{background:#fff9f1eb;border-radius:24px;padding:0 12px;letter-spacing:0}
 @media(max-width:350px){#retryGift{font-size:12px}}
+/* Two falling layers behind the ink. The threads advance only on actual scene milestones. */
 .route,#winterLights{display:none}
-#stationery.lighting .route{display:block;position:absolute;left:14%;width:72%;top:calc(100% + 23px);height:1px;background:#9141326b;color:#742337;pointer-events:none}
-.trail{display:flex;justify-content:space-between;align-items:center;position:relative}
-.trail:before{position:absolute;content:"";background:#922b39;height:1px;width:calc(var(--stop)*25%);transition:width .53s}
-.trail i{width:7px;height:7px;border-radius:50%;background:#c98c70;border:1px solid #fff7e1;margin:-3px;z-index:1}
-.trail i.on{background:#fffae8;box-shadow:0 0 4px 2px #ffd081,0 0 13px 3px #ffecc1}
-#sled{width:34px;height:27px;position:absolute;bottom:3px;left:calc(var(--stop)*25%);margin-left:-17px;transition:left .54s cubic-bezier(.22,.76,.28,1);animation:trot .67s ease-in-out alternate infinite;filter:drop-shadow(0 1px 4px #fff4cd)}
-@keyframes trot{from{transform:translateY(2px) rotate(4deg)}to{transform:translateY(-2px) rotate(-6deg)}}
-#stationery.lighting #enter{top:calc(100% + 27px);font-weight:600;font-size:15px;letter-spacing:.1em}
+#stationery.lighting .route{display:block;position:absolute;left:20%;right:20%;height:4px;top:calc(100% + 18px);background:#87293a26;border-radius:4px;box-shadow:0 1px #fff6;overflow:hidden;pointer-events:none}
+.route .thread,.route .gold{position:absolute;inset:0;border-radius:4px;will-change:transform}
+.thread{transform:scaleX(.08);transform-origin:left;transition:transform .45s cubic-bezier(.3,.7,.25,1);background:linear-gradient(90deg,#802135,#af4353,#c6884a)}
+.gold{background:linear-gradient(105deg,transparent 29%,#ffecb0a1 48%,#fff4ce 52%,transparent 68%);animation:glide 1.85s ease-in-out infinite}
+@keyframes glide{from{transform:translate3d(-75%,0,0)}to{transform:translate3d(80%,0,0)}}
+#stationery.lighting #enter{top:calc(100% + 23px);font-size:14px;letter-spacing:.12em;gap:10px}
+#stationery.lighting #enter:before,#stationery.lighting #enter:after{content:"";width:13px;height:1px;background:#9e464e80}
 .lighting #winterLights{display:block;position:absolute;inset:0;overflow:hidden;pointer-events:none}
-#winterLights b{opacity:0;position:absolute;width:4cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(#fff 6%,#fff09b 20%,#ffb55d77 55%,transparent 70%);transition:opacity .34s;box-shadow:0 0 15px 3px #ffd372cc}
+#winterLights b{opacity:0;position:absolute;width:5cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(#fff 6%,#ffed9f 17%,#ffb34877 46%,transparent 71%);transition:opacity .48s}
 #winterLights b.on{opacity:1}
-.north{position:absolute;left:50%;top:8.2%;translate:-50% -50%;font:10cqw Georgia;color:#fff9d9;text-shadow:0 0 5px #ffb351,0 0 15px #ff9811;animation:glowCard .85s alternate infinite}
-#flurries{position:absolute;inset:41% 1% 4%;overflow:hidden;mask-image:linear-gradient(#0000,#000 24% 78%,#0000)}
-#flurries i{position:absolute;width:1cqw;height:1cqw;border-radius:50%;background:#fff;box-shadow:0 0 5px #ffdd90;animation:drift linear infinite}
-@keyframes drift{from{transform:translate3d(-1cqw,-37cqw,0)}to{transform:translate3d(6cqw,34cqw,0)}}
-@media(max-height:540px) and (orientation:landscape){#stationery.lighting #enter{top:calc(100% + 13px);font-size:13px}#stationery.lighting .route{top:calc(100% + 12px)}#sled{height:21px}}
+.north{position:absolute;left:50%;top:8.2%;translate:-50% -50%;font:9cqw Georgia;color:#fff7c9;text-shadow:0 0 7px #ffac47;animation:starlight 2.3s ease-in-out infinite}
+@keyframes starlight{0%,100%{opacity:.3;transform:scale(.57)}50%{opacity:1;transform:scale(1.1)}}
+#flurries{position:absolute;inset:41% 0 2%;overflow:hidden;mask-image:linear-gradient(#0000,#000 16% 80%,#0000)}
+#flurries i{position:absolute;inset:-144px -22px 0;background:radial-gradient(circle at 12% 13%,#fff 1px,transparent 2px),radial-gradient(circle at 73% 76%,#fffc 1.2px,transparent 2px),radial-gradient(circle at 46% 37%,#ffe 1.4px,transparent 2.8px),radial-gradient(circle at 82% 28%,#fff 1px,transparent 1.6px);background-size:113px 144px;animation:snowfall 4s linear infinite;will-change:transform}
+#flurries i+i{background-size:77px 144px;opacity:.63;animation-duration:6s;animation-delay:-3.5s}
+@keyframes snowfall{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(16px,72px,0)}100%{transform:translate3d(0,144px,0)}}
+#openingGift{pointer-events:none;position:absolute;right:var(--edge);top:max(16px,env(safe-area-inset-top));height:44px;display:flex;align-items:center;gap:.7em;color:var(--wine);z-index:4;font-size:13px;letter-spacing:.08em}
+.rays{display:flex;align-items:center;gap:3px;color:#b18750}
+.rays i{font:normal 12px Georgia;animation:starStep 1.35s ease-in-out infinite}
+.rays i:nth-child(2){animation-delay:.14s;font-size:18px}
+.rays i:nth-child(3){animation-delay:.28s}
+@keyframes starStep{0%,74%,100%{transform:scale(.65);opacity:.43}36%{transform:translate3d(0,-3px,0) scale(1.1);opacity:1}}
+#case .gleam{filter:none}
+#case.unfold:not(.shown,.returning) .gleam{animation:starlight 1.8s ease-in-out .35s infinite}
+#case.unfold:not(.shown,.returning) .gleam:nth-child(even){animation-delay:.95s}
+#case.unfold:not(.shown,.returning) #bloom:after{display:none}
+#case.shown iframe{transition:opacity .17s ease-out}
+#case.unfold.shown #bloom #portrait{transition:visibility 0s .17s;visibility:hidden}
+#case iframe{background:transparent;color-scheme:light}
+@media(max-height:540px) and (orientation:landscape){#stationery.lighting #enter{top:calc(100% + 11px);font-size:13px}#stationery.lighting .route{top:calc(100% + 9px)}}
+@media(prefers-reduced-motion:reduce){.gold,.north,#flurries i,.rays i,#case.unfold .gleam{animation:none!important}}
+#playerStatus,#studio p{position:absolute;inset:50% 0 auto;transform:translateY(-50%);text-align:center;font-size:14px;letter-spacing:.1em;animation:none}
+#studio:not(.live){background:radial-gradient(ellipse at 32% -20%,#393b3c,#191b1c 60%,#101112);color:#fafaf8;font-family:system-ui,sans-serif}
+#studio:not(.live) .exitTool{color:#fff;background:none}
+#studio p:before{display:block;content:"";width:62px;height:62px;border:2px solid #ddd;border-radius:50%;margin:0 auto 22px;background:radial-gradient(circle,#fc5431 39%,#f64e26 58%,transparent 60%);animation:focusSnap 1.3s ease-in-out infinite}
+@keyframes focusSnap{0%,100%{opacity:.65;transform:scale(.9)}50%{opacity:1;transform:scale(1)}}
+#playerStatus:before{content:"";display:block;margin:0 auto 18px;width:60px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#efc7ac 24%,transparent 25%),conic-gradient(#372428,#927471,#31272a 25%,#302229 46%,#927471,#2c2124 76%,#372428);animation:spinDisc 2s linear infinite}
+@keyframes spinDisc{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){#studio p:before,#playerStatus:before{animation:none}}

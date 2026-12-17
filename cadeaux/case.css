@@ -67,3 +67,12 @@ body:before{position:fixed;inset:0;content:'';background:url(../paper.svg);opaci
  #jewel{flex-flow:row;gap:5px;padding:24px 0 0}
  .niche{width:min(48vw,77dvh)}.caption{position:static;max-width:46vw}.caption h1{font-size:22px}.caption p{font-size:13px}
 }
+
+@media screen{
+ .collect .shade{filter:none;background:#ad79751c;box-shadow:0 6px 19px 4px #93595520;will-change:transform,opacity}
+ .collect #cc-back,.collect #cc-front{background:#fcf6ef}
+ .collect.bound .sheet{visibility:hidden;will-change:auto}
+ .collect.bound .setting{will-change:auto}
+ .collect.bound .volume{background:transparent;transform:translateZ(0)}
+ .collect .cc-side .glaze{box-shadow:none}
+}
