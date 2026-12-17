@@ -83,3 +83,7 @@ body.nuage #cc-switch #cc-motion:not([hidden]){display:inline-flex;align-items:c
 body.nuage #cc-switch #cc-motion[aria-pressed=true]{color:var(--ivory);background:var(--wine)}
 body.nuage #cc-motion[hidden]{display:none!important}
 body.nuage .cc-fine{margin:7px auto;color:var(--wine);font-size:13px}
+
+/* The artwork occupies a fixed, non-scrolling overlay. Keep diagonal
+   one-finger drags with the same target until release. */
+#artwork,#doll{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}

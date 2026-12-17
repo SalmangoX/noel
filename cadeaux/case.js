@@ -4,7 +4,20 @@
  let angle=0,frame=0,tracking=null,clicked=0,solo=true;
  el('cc-switch').insertBefore(el('cc-motion'),el('saveCard'));
  const hint=document.createElement('span');hint.textContent='双击回正';el('cc-hint').after(hint);
- let anim=0;
+ // Lock the surface for the lifetime of a viewport, including the greeting.
+ let side=0,anim=0,painted=NaN,paintedSide=0;
+ function measure(){
+   if(!solo||!canvas.clientWidth)return;
+   side=Math.min(1152,Math.max(720,Math.round(canvas.clientWidth*2)));
+ }
+ function render(){
+   if(!solo||!window.drawDoll)return;
+   if(!side)measure();
+   if(!side||painted===angle&&paintedSide===side)return;
+   window.drawDoll(angle,side);painted=angle;paintedSide=side
+ }
+ new ResizeObserver(()=>{if(solo){measure();request()}}).observe(canvas);
+
  window.greet=()=>{
    const a=angle;
    let begin;
@@ -13,7 +26,7 @@
       begin??=t;
       const u=Math.min(1,(t-begin)/880);
       angle=a+.31*Math.sin(Math.PI*u)**2;
-      if(u<1){window.drawDoll?.(angle,480);anim=requestAnimationFrame(tilt)}
+      if(u<1){render();anim=requestAnimationFrame(tilt)}
       else request()
    }
    anim=requestAnimationFrame(tilt)
@@ -30,25 +43,25 @@
  };
  const draw=()=>{
    frame=0;
-   if(solo)window.drawDoll?.(angle,tracking?420:Math.min(1230,Math.round(Math.max(840,canvas.clientWidth*2))));
+   render();
  };
  function request(){if(!frame)frame=requestAnimationFrame(draw)}
  function reset(){cancelAnimationFrame(anim);angle=window.startDoll??0;request()}
- canvas.onpointerdown=e=>{cancelAnimationFrame(anim);canvas.setPointerCapture(e.pointerId);tracking={x:e.clientX,a:angle,id:e.pointerId}};
+ canvas.onpointerdown=e=>{if(!e.isPrimary||e.button!==0||tracking)return;cancelAnimationFrame(anim);canvas.setPointerCapture(e.pointerId);tracking={x:e.clientX,a:angle,id:e.pointerId,w:canvas.clientWidth}};
  canvas.onpointermove=e=>{if(!tracking||e.pointerId!==tracking.id)return;
-   angle=tracking.a+(e.clientX-tracking.x)*Math.PI*1.96/canvas.clientWidth;request()};
+   angle=tracking.a+(e.clientX-tracking.x)*Math.PI*1.96/tracking.w;request()};
  canvas.onpointerup=e=>{
-   if(!tracking)return;
+   if(!tracking||e.pointerId!==tracking.id)return;
    if(Math.abs(e.clientX-tracking.x)<5){
      const ms=performance.now();if(ms-clicked<320)reset();clicked=ms
-   }else clicked=0;
+   }else{clicked=0;angle=tracking.a+(e.clientX-tracking.x)*Math.PI*1.96/tracking.w}
    tracking=null;request()
  };
- canvas.onlostpointercapture=canvas.onpointercancel=()=>{tracking=null;request()};
+ canvas.onlostpointercapture=canvas.onpointercancel=e=>{if(e.pointerId===tracking?.id){clicked=0;tracking=null;request()}};
  function swap(){
-   cancelAnimationFrame(anim);solo=!solo;body.classList.toggle('solo',solo);
+   cancelAnimationFrame(anim);tracking=null;clicked=0;painted=NaN;solo=!solo;body.classList.toggle('solo',solo);
    change.textContent=solo?'查看收藏卡':'看玩偶';
-   if(solo){reset()}
+   if(solo){measure();reset()}
    else{
      if(el('turnCard').getAttribute('aria-pressed')==='true')el('turnCard').click();
      window.drawDoll?.(angle);window.dispatchEvent(new Event('resize'))
