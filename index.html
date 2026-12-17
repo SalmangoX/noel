@@ -25,7 +25,24 @@ body[data-page=player]>header{background:none;inset:max(15px,env(safe-area-inset
 #dismiss svg{height:15px;width:15px}
 @media(max-width:380px){#dismiss{padding:0 10px}}
 @media(max-height:540px) and (orientation:landscape){#player{grid-template-rows:1fr auto}}
-</style></head>
+</style><style>
+ #quick{max-height:92dvh;overflow:auto;overscroll-behavior:contain}
+ #quick .objects a{min-width:0}
+ #quick .objects img{width:100%;aspect-ratio:1;height:auto}
+ #arLight{margin:18px 6% 0;padding:15px 0 0;border-top:1px solid #ad744a36}
+ #arMeasure{display:inline-flex;gap:9px;align-items:center;justify-content:center;background:#732337;color:#fff8ed;border:0;font:inherit;font-size:14px;padding:0 22px;letter-spacing:.08em;min-height:44px;border-radius:24px}
+ #arMeasure::before{content:'☼';font:22px Georgia}
+ #arReading{font-size:12px;line-height:1.6;color:#724b48;margin-top:8px}
+ #quick p{color:#72534b;font-size:12px;margin-top:10px}
+ #quick[aria-busy=true] .objects{opacity:.64}
+ @media(orientation:landscape) and (max-height:530px){
+ #quick{padding:14px 8px}#quick h2{margin:0 0 10px}
+ #quick .objects{justify-content:center}#quick .objects a{width:min(30vw,34dvh)}
+ #arLight{margin-top:9px;padding-top:8px}
+ }
+ </style>
+ <script defer src="meter-4.js"></script>
+</head>
 <body data-page="mail" data-tint="0">
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <linearGradient id="leafgold" x1="0" x2=".8" y1=".1" y2=".95"><stop stop-color="#8e501f"/><stop offset=".35" stop-color="#dfb572"/><stop offset=".58" stop-color="#946033"/><stop offset=".84" stop-color="#f2ce8d"/><stop offset="1" stop-color="#986035"/></linearGradient>
@@ -110,10 +127,14 @@ body[data-page=player]>header{background:none;inset:max(15px,env(safe-area-inset
  <button class="exitTool" aria-label="返回小屋">×</button>
  <h2 id="arTitle">AR 放置</h2>
  <div class="objects">
-  <a rel="ar" href="art/noel-holly.usdz" aria-label="圣诞树 · 放在地面" data-item="圣诞树 · 地面"><img src="art/01.webp" loading="lazy" alt="圣诞树"></a>
+  <a id="arTree" rel="ar" href="art/sapin-4-snow.usdz" aria-label="圣诞树 · 放在地面" data-item="圣诞树 · 地面"><img src="art/sapin-4.webp" loading="lazy" alt="圣诞树"></a>
   <a rel="ar" href="album/coffret-holly.usdz" aria-label="唱片机 · 放在桌面" data-item="唱片机 · 桌面"><img src="album/front.webp" loading="lazy" alt="唱片机"></a>
  </div>
- <p>在 iPhone 的 Safari 中轻点图片，选择「AR」。</p>
+ <div id="arLight" hidden>
+  <button id="arMeasure" type="button">为圣诞树测光</button>
+  <div role="status" id="arReading">后摄对准摆放处，光线只在本机分析</div>
+ </div>
+ <p>轻点图片，在 iPhone 上选择「AR」</p>
 </dialog>
 <dialog id="studio" aria-label="拍立得"><button class="exitTool" aria-label="关闭拍立得">×</button><p role="status">正在打开拍立得…</p></dialog>
 <div id="palette" hidden role="group" aria-label="信笺与唱片机配色">
