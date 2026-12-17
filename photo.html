@@ -1,125 +1,413 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="art/fairy4.webp"><title>dyi1 · 美乐蒂自拍</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>dyi1 · 星糖环</title>
 <style>
-@font-face{font-family:Noel;src:url(art/great-vibes-latin-400-normal.woff2)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-[hidden]{display:none!important}
-html,body{background:#151617;color:#fff;font:14px -apple-system,'PingFang SC',sans-serif;margin:0;overscroll-behavior:none}
-button,input{font:inherit;border:none;color:inherit;cursor:pointer;background:none;touch-action:manipulation}
-button{display:inline-flex;align-items:center;justify-content:center;padding:0;min-width:43px;height:44px;gap:6px;white-space:nowrap}
-button:active{scale:.96}button:disabled{opacity:.48}
-svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
-main,#shot{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto;align-items:center;justify-items:center;background:radial-gradient(ellipse at 40% 0,#323338,transparent 65%),#131415;padding-top:env(safe-area-inset-top)}
-header{width:100%;display:flex;align-items:center;padding:6px max(10px,env(safe-area-inset-left));max-width:900px;gap:4px}
-b{margin-right:auto;font:bold 23px Georgia;letter-spacing:-1px}
-b:before{content:'';display:inline-block;width:20px;height:12px;margin-right:7px;transform:skew(-14deg);background:linear-gradient(90deg,#fa6770 25%,#f3b65c 25% 50%,#74b7ad 50% 75%,#788abe 75%)}
-#beauty{padding:0 11px;background:#ffffff19;height:36px;border-radius:100px;font-size:13px}
-#beauty svg{height:18px}
-#finder{position:relative;aspect-ratio:1;width:min(calc(100vw - 18px),calc(100dvh - 292px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),800px);isolation:isolate;box-shadow:0 0 0 4px #090909,0 8px 38px #05050660;border-radius:9px;touch-action:none}
-#finder canvas{width:100%;height:100%;position:absolute;inset:0;border-radius:inherit}
-#finder:before,#finder:after{content:'';position:absolute;left:4%;right:4%;height:15px;top:4%;z-index:3;background:linear-gradient(#fffd,#fffd) top left / 16px 1px no-repeat,linear-gradient(#fffd,#fffd) top right / 16px 1px no-repeat;border-inline:1px solid #fffd;pointer-events:none}
-#finder:after{bottom:4%;top:auto;transform:rotate(180deg)}
-#msg,#range{position:absolute;left:50%;transform:translateX(-50%);background:#17171bd9;border-radius:32px;white-space:nowrap;font-size:12px;padding:8px 14px;bottom:calc(100% + 11px);max-width:96%;line-height:1.5}
-#range{bottom:7%;display:flex;align-items:center;gap:12px;font-size:14px;width:min(85%,300px);justify-content:center}
-input[type=range]{width:66%;accent-color:#ffafba;margin:0;height:28px}
-#count{position:absolute;inset:0;display:grid;place-items:center;font:84px Georgia;text-shadow:0 2px 16px #2225;pointer-events:none}
-footer{width:min(100%,600px);border-radius:24px 24px 0 0;padding:15px 10px max(16px,env(safe-area-inset-bottom));background:linear-gradient(175deg,#fffefa,#e8e6e2);color:#29262a}
-nav,.bar{display:flex;align-items:center;justify-content:space-evenly;gap:5px}
-nav button{flex-direction:column;height:auto;font-size:12px;gap:7px}
-nav i{display:grid;place-items:center;width:clamp(42px,13.1vw,62px);aspect-ratio:1;background:var(--paint,#f6f4f1);border-radius:15px;box-shadow:inset 0 0 0 1px #0001,0 2px 5px #26030015}
-nav img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 1px #5b283233)}
-nav [aria-pressed=true] i{outline:2px solid #bb394d;outline-offset:2px}
-nav [aria-pressed=true]{color:#a32e42;font-weight:600}
-.bar{margin-top:16px}
-.bar button{border-radius:50%;background:#ffffffa6;width:46px;height:46px;box-shadow:0 2px 4px #0002,inset 0 0 0 1px #0002}
-#shutter{width:68px;height:68px;border:4px solid #1d1716;background:linear-gradient(#ff7455,#e33418);box-shadow:0 0 0 4px #c8c5c1,inset 0 2px 4px #ffefd57a,inset 0 -3px 3px #9f0708a1}
-#shot{z-index:6;background:radial-gradient(ellipse at 32% 19%,#523942,#231f27 72%)}
-#shot header{justify-content:center;letter-spacing:.2em;height:47px;font-size:15px}
-#shotImg{display:block;max-width:94vw;max-height:calc(100dvh - 280px - env(safe-area-inset-top) - env(safe-area-inset-bottom));border-radius:3px;box-shadow:0 15px 35px #11050a55}
-#shot footer{padding-top:13px}
-#films i{width:32px;height:40px;border-radius:2px;box-shadow:inset 0 0 0 1px #61122420,0 2px 6px #180b131a}
-#films i:before{content:'';width:26px;height:26px;background:#fff8;border:1px solid #29121512;margin-bottom:6px}
-#caption{display:block;border-radius:10px;border:1px solid #58424929;text-align:center;width:94%;font-size:16px;margin:12px auto 0;height:38px;cursor:text;background:#fff9}
-#save,#retake{border-radius:25px;width:43%;height:44px}
-#save{color:#fff;background:#31272e}
-#shot .bar{margin-top:10px}
-#status{font-size:12px;letter-spacing:0}
-@media(max-height:710px){#msg{bottom:8%}#finder{width:min(94vw,calc(100dvh - 261px - env(safe-area-inset-bottom) - env(safe-area-inset-top)))}footer{padding-top:10px}.bar{margin-top:11px}#shotImg{max-height:calc(100dvh - 265px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}}
-@media(orientation:landscape) and (max-height:650px){
-main,#shot{grid-template-columns:1fr 38%;grid-template-rows:50px 1fr;gap:0 9px;padding-inline:max(12px,env(safe-area-inset-left))}
-header{grid-column:1/3}
-#finder{width:min(55vw,100dvh - 74px)}#msg{bottom:8%}
-footer{border-radius:24px}nav i{width:min(5.4vw,52px)}nav{gap:1px}nav button{min-width:0;font-size:11px}
-#shotImg{max-width:52vw;max-height:calc(100dvh - 68px)}}
-@media(prefers-reduced-motion:no-preference){#shot:not([hidden]) #shotImg{animation:print .46s ease-out}@keyframes print{from{transform:translateY(14px) rotate(-2deg);opacity:.4}}}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 28% 8%,#fffaf5,#f6e4e2 70%,#e6d4d3);font:14px/1.5 -apple-system,"PingFang SC",sans-serif;color:#552337;min-height:100dvh;display:grid;place-items:center}
+main{width:min(94vw,calc(80dvh - 145px),620px);padding:10px 0}button,a{font:inherit;color:inherit;border:0;border-radius:30px;padding:9px 15px;background:#fffcf9ad;text-decoration:none;cursor:pointer;touch-action:manipulation}
+header,footer,aside,.controls{display:flex;align-items:center;justify-content:space-between;gap:6px}header{margin:0 3px 12px}b{font:italic 30px Georgia}small{font-size:12px;letter-spacing:.1em;color:#865863}#camera{background:#76283f;color:#fff5ed}
+figure{aspect-ratio:4/5;position:relative;margin:0;overflow:hidden;border-radius:22px;background:#e8ceca;box-shadow:0 10px 26px #69273114}
+canvas,#result{display:block;width:100%;aspect-ratio:4/5;touch-action:manipulation}#fx{position:absolute;inset:0}
+#status{position:absolute;left:50%;transform:translateX(-50%);top:12px;color:white;font-size:12px;white-space:nowrap;padding:6px 14px;background:#36152685;border-radius:20px;pointer-events:none}#status:empty,[hidden]{display:none!important}
+#save{color:white;background:#802d45}
+aside{font-size:12px;justify-content:center;margin:9px 0;color:#80475b}
+footer,.controls{padding:0 6px}footer button:not(#shutter){min-width:72px}
+#shutter{width:58px;height:58px;border-radius:100%;background:#fff;box-shadow:inset 0 0 0 3px #f6e4e2,0 0 0 1.5px #9b4662;display:grid;place-items:center;color:#933453;font:22px Georgia}#shutter:active{transform:scale(.94)}#photo{margin-top:16px}button:disabled{opacity:.4}
+@media(max-width:580px){main{width:min(96vw,calc(80dvh - 164px));min-width:min(93vw,300px)}header{margin-bottom:8px}aside{margin:6px 0}}
+@media(orientation:landscape) and (max-height:570px){main{width:min(430px,90vw)}}
+#tone{position:absolute;inset:0;pointer-events:none}
+footer{display:grid;grid-template-columns:1fr auto 1fr}footer button{justify-self:center}
+#photo{display:flex;align-items:center;flex-direction:column;margin:0 auto;padding:12px 0;max-width:94vw;width:min(91vw,calc(66dvh - 85px),530px)}
+#photo header{width:100%;margin-bottom:13px}
+#photo .controls{width:100%;padding:0;margin:18px 0 0}
+#photo .controls>*{min-width:109px;text-align:center;padding:11px 18px}
+#photo #result{width:100%;height:auto;aspect-ratio:auto;box-shadow:0 14px 32px #41132030,0 2px 4px #41132033;border-radius:3px;touch-action:auto}
+@media(prefers-reduced-motion:no-preference){#photo:not([hidden]) #result{animation:develop .38s ease-out both}}
+@keyframes develop{from{transform:translateY(-7px);filter:brightness(1.16) saturate(.58)}to{transform:translateY(0);filter:none}}
+@media(max-height:500px){#photo{min-width:235px}}
+#exit{font-size:13px;padding:9px 10px}#exit:not([hidden])+b{display:none}#tone[hidden]{display:none}</style>
+<main><header><button id="exit" hidden aria-label="返回小屋">‹ 返回</button><b>dyi1</b><small id="mode">示例照片</small><button id="camera">开启自拍</button></header>
+<figure><canvas id="frame" width="1080" height="1350"></canvas><canvas id="tone" width="1080" height="1350" hidden></canvas><canvas id="fx" width="1080" height="1350"></canvas><output id="status" aria-live="polite">正在准备人脸识别</output></figure>
+<div id="tools">
+<aside><span>星糖环 · 眨眼或轻点画面闪星</span></aside>
+<footer><button id="upload">选照片</button><button id="shutter" aria-label="拍照" disabled>✧</button></footer></div>
+</main><section id="photo" hidden aria-label="冲印完成">
+ <header><b>dyi1</b><small>雪橇信笺</small></header>
+ <img id="result" alt="星糖环自拍成片">
+ <div class="controls"><button id="back">返回取景</button><a id="save" download="dyi1.png">保存照片</a></div>
+</section>
 
-#recent{min-width:32px}#recent img{width:27px;rotate:-5deg;box-shadow:0 2px 4px #0005}
-@media(max-width:368px){header{padding-inline:4px;gap:1px}b{font-size:19px}#beauty{padding-inline:6px}}
-#status{max-width:60vw}
-#status:not(:empty){margin-left:12px}
-#camui button{user-select:none}
+<video playsinline muted hidden></video><input type="file" accept="image/*" hidden id="file">
 
-#denied{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(ellipse at top,#44323d,#19151a);border-radius:9px}
-#denied strong{font:20px "Songti SC",serif;letter-spacing:.07em}
-#denied p{font-size:13px;color:#f2dde4;margin:9px 0 20px}
-#enable{color:#45152a;background:#ffeff3;padding-inline:24px;border-radius:30px}
-#choose{margin-top:6px}
-#effects i{background:#f5e7e4;overflow:hidden}
-#effects img{width:92%;height:92%;object-fit:contain}
-#films i{background:#eadbd1;border-radius:2px;box-shadow:0 1px 4px #47271f3b;overflow:hidden}
-#films i:before{display:none}
-#films img{object-fit:fill;filter:none}
-#msg{white-space:normal;text-align:center;width:max-content}
-#camui b:before{display:none}
-#camui b{font:30px Noel,Georgia;margin-left:3px}
-#camui footer,#shot footer{background:linear-gradient(170deg,#fffcf8,#efe6e3);color:#402530}
-#shutter{background:radial-gradient(ellipse at 50% 10%,#e67991,#bc3457 46%,#811632);border:4px solid #3a2029;box-shadow:0 0 0 4px #dfcdcc,inset 0 0 0 2px #ffd6cb}
-#camui,#shot{background:radial-gradient(ellipse at top left,#3b3039,#19161a 67%)}
-#camui #face{background:#181619}
-</style>
-<main id="camui">
-<header><button id="camBack" aria-label="退出拍立得"><svg viewBox="0 0 24 24"><path d="M19 12H4m6-6-6 6 6 6"/></svg></button><b>dyi1</b>
-<button id="align" aria-label="重新识别人脸"><svg viewBox="0 0 24 24"><path d="M4 8V4h4m8 0h4v4M4 16v4h4m8 0h4v-4"/><circle cx="12" cy="12" r="3.5"/></svg></button>
-<button id="recent" aria-label="上张照片" hidden><img alt=""></button><button id="timer" aria-label="延时拍摄"><svg viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 3h4m-2 0v3m6 2 2-2m-8 8 3-4"/></svg></button>
-<button id="beauty"><svg viewBox="0 0 24 24"><path d="M10 4Q9 13 3 14Q9 15 10 22Q11 15 17 14Q11 13 10 4M19 2v6m-3-3h6"/></svg>美颜</button></header>
-<div id="finder"><canvas id="face"></canvas><canvas id="decor"></canvas><span id="msg" role="status" hidden></span><label id="range" hidden>柔肤<input type="range" id="soft" min="0" max="100" value="40"><output>40</output></label><span id="count"></span><div id="denied" hidden><strong>自拍需要相机权限</strong><p>允许访问前置相机，或选一张人像</p><button id="enable">重新开启相机</button><button id="choose">从相册选择</button></div></div>
-<footer><nav id="effects" aria-label="美乐蒂特效"></nav>
-<div class="bar"><button id="openFile" aria-label="从相册导入"><svg viewBox="0 0 24 24"><path d="M4 7h16v14H4zM2 16V3h15M8 17l3-4 3 4 1-1 2 2"/><circle cx="15.5" cy="11.5" r="1"/></svg></button>
-<button id="shutter" aria-label="拍摄" disabled></button><button id="reverse" aria-label="切换相机"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 0 1 16-4l2 3M3 5v5h5m13 4a9 9 0 0 1-16 4l-2-3m18 4v-5h-5"/></svg></button></div></footer>
-</main>
-<section id="shot" hidden><header>选择相纸<span id="status" role="status"></span></header><img id="shotImg" alt="拍立得成片">
-<footer><nav id="films" aria-label="相纸"></nav><input id="caption" maxlength="22" aria-label="题字" placeholder="写一句话（可选）"><div class="bar"><button id="retake">重拍</button><button id="save">保存照片</button></div></footer></section>
-<input id="pickPhoto" type="file" accept="image/*" hidden><video muted playsinline hidden></video>
-<script>(()=>{var B=(e,t,a)=>Math.max(t,Math.min(a,e)),le=(e,t)=>e.map((a,r)=>(a+t[r])/2),P=(e,t)=>Math.hypot(e[0]-t[0],e[1]-t[1]);function Ve(e){if(!e)return null;let[t,a,r,o,s,c,p,d,f,i,y,u,w,l,k,I,$,z,oe,Z,A]=e,F=le(s,p),j=le(c,d),Q=le(F,j),U=P(r,o);if(!isFinite(U)||U<.084||U>.99||P(F,j)<.038)return null;let m=Math.atan2(j[1]-F[1],j[0]-F[0]),b=Math.cos(m),v=Math.sin(m),L=B(((y[0]-Q[0])*b+(y[1]-Q[1])*v)/U*3.3,-1,1),h=U*(1+.13*L*L),[ee,pe]=le(u,w),se=((ee-t[0])*b+(pe-t[1])*v)*.43,O=B((t[1]+.02)/h,.08,.75);return{x:t[0]+b*se,y:t[1]+v*se,w:h,rot:m,yaw:L,lift:O,tilt:B(P(Q,t)/h,.14,.57),l:f[0],v:f[1],r:i[0],b:i[1],blink:B((.052-(P(z,oe)+P(Z,A))*.5/h)*42,0,1),smile:B((P(l,k)/h-.34)*10+P(I,$)/h,0,1)}}function Ee(e){let t,a,r=!1,o=!1,s=!1,c=!1,p=0,d=0,f,i,y,u=document.createElement("canvas");u.width=u.height=320;let w=u.getContext("2d",{alpha:!1}),l=null,k=0,I=0,$=0,z=-1;function oe({points:m,id:b,serial:v}){if(!f||v!==f.num)return;let L=f.done;if(f=null,clearTimeout(y),b!==p)return L?.(null);let h=Ve(m),ee=performance.now();if(L){L(h);return}if(!h){(++$>=2||ee-k>135)&&(l=null,e("\u8BF7\u5C06\u8138\u79FB\u5165\u753B\u9762"));return}if($=0,!l||ee-k>240||P([h.x,h.y],[l.x,l.y])>.1)l=h;else{let pe=P([h.x,h.y],[l.x,l.y])/h.w,se=B(.32+pe*11,.32,.96);for(let O in l){let Ge=O==="rot"?B(.38+Math.abs(h.rot-l.rot)*4,.38,.99):O==="blink"?.94:se;l[O]+=Ge*(h[O]-l[O])}}k=ee,e("")}function Z(){clearTimeout(y),f?.done?.(null),f=null}function A(){if(l=null,a=null,clearTimeout(i),t?.terminate(),t=null,Z(),r=!1,c=!1,!s){s=!0,j();return}o=!0,e("\u8DDF\u968F\u672A\u5F00\u542F\uFF0C\u70B9\u53F3\u4E0A\u89D2\u91CD\u8BD5\u6216\u9009\u539F\u76F8\u673A")}function F(){clearTimeout(i),r=!0,c=!1,z=-1,e("\u8BF7\u5C06\u8138\u79FB\u5165\u753B\u9762")}function j(){if(!(c||r||o))if(c=!0,e("\u6B63\u5728\u51C6\u5907\u4EBA\u8138\u8DDF\u968F\u2026"),i=setTimeout(A,25e3),!s&&window.Worker&&window.createImageBitmap)try{t=new Worker("lens/portrait.js?v=1"),t.onerror=A,t.onmessage=m=>{let b=m.data;b.error?A():b.ready?F():oe(b)}}catch{A()}else{s=!0;let m=document.createElement("script");m.src="lens/portrait.js?v=1",m.onload=async()=>{try{a=await window.loadPortraitTracker(),F()}catch{A()}},m.onerror=A,document.head.append(m)}}async function Q(m,b){let v=f={num:++d,done:b},L=p;y=setTimeout(()=>{f===v&&A()},3e3);try{if(w.drawImage(m,0,0,320,320),a)oe({id:L,serial:v.num,points:a(u)});else{let h=await createImageBitmap(u);if(v!==f||!t){h.close();return}t.postMessage({image:h,id:L,serial:v.num},[h])}}catch{v===f&&A()}}function U(){p++,Z(),z=-1,k=I=$=0,l=null}return{boot:j,reset:U,retry(){U(),o&&(o=!1,s=!1),r?e("\u8BF7\u5C06\u8138\u79FB\u5165\u753B\u9762"):j()},read(m,b,v){return r?(v!=null&&l&&m-k>300&&(l=null,e("\u8BF7\u5C06\u8138\u79FB\u5165\u753B\u9762")),!f&&m-I>(a?76:38)&&(v??-2)!==z&&(z=v??-2,I=m,Q(b)),l):null},still(m){return r?(Z(),new Promise(b=>Q(m,b))):Promise.resolve(null)},dispose(){U(),clearTimeout(i),t?.terminate()}}}var Ae=[["\u539F\u76F8\u673A"],["\u7ED2\u8033"],["\u73CD\u73E0\u73AF"],["\u7F0E\u5E26"],["\u82B1\u5195"]],ye=[["\u8C61\u7259\u538B\u82B1","#784052"],["\u9152\u7EA2\u7EC7\u91D1","#fbe3b8"],["\u6A31\u7C89\u857E\u4E1D","#904053"],["\u6708\u5149\u84DD","#fff0d2"],["\u7D20\u767D","#43363b"]],He=e=>"lens/silk/"+e+".webp?v=2",J=[];function Le(e){if(!J[e]){let t=new Image;t.src=He(e),J[e]=t}return J[e]}async function ce(e,t=!1){let a=t?e+5:e;if(!a)return!0;try{return await Le(a).decode(),!0}catch{return J[a]=null,!1}}function Se(e,t,a){if(t==="effects"&&!a){e.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></svg>';return}let r=new Image;r.alt="",r.src=t==="films"?"lens/silk/icon"+(5+a)+".webp":Le(a).src,t==="effects"&&(r.style.transform="scale(1.25)"),e.append(r)}function D(e,t,a,r,o){e.fillStyle=o,e.beginPath(),e.arc(t,a,r,0,Math.PI*2),e.fill()}function Y(e,t,a,r,o="#fffbe9"){e.save(),e.translate(t,a),e.scale(r,r),e.fillStyle=o,e.fill(new Path2D("M0 -1.2Q.11 -.07 .94 0Q.1 .12 0 1.2Q-.09 .07 -.94 0Q-.13 -.1 0 -1.2")),e.restore()}function Me(e,t,a,r,o,s,c,p){let d=Math.max(0,-c.yaw*s);e.save(),e.translate(1e3*t,1e3*a),e.rotate(c.rot),e.scale(r*(1-.62*d),r),e.globalAlpha=1-.86*d;let f=e.createRadialGradient(0,0,0,0,0,48);if(f.addColorStop(0,o===2?"#fd89b044":"#ff65875e"),f.addColorStop(1,"#ff729900"),e.save(),e.scale(1,.62),D(e,0,0,48,f),e.restore(),o===1||o===3){e.save(),e.rotate(s*.19),e.scale(1+.24*c.smile,1+.24*c.smile);let i=new Path2D("M0 7C-18 -6 -6 -11 0 -5C6 -11 18 -6 0 7");e.fillStyle=o===1?"#ffd2db":"#bd1e43",e.fill(i),e.strokeStyle="#fff3ec",e.lineWidth=1.1,e.stroke(i),D(e,-4,-3,1.3,"#fff"),e.restore()}else if(o===2)Y(e,1,0,8);else{for(let i=0;i<5;i++)e.rotate(1.257),D(e,0,-5,3.9,"#fff6ee");D(e,0,0,2.8,"#eeb445")}Y(e,s*17,-7,4+Math.sin(p*2+s)+6*c.blink),D(e,s*25,1,1.6,"#fff"),D(e,-s*14,3,1.5,"#fff5de"),e.restore()}function we(e,t,a,r){if(!a||!t)return;let o=J[t];if(!o?.naturalWidth)return;let s=r*.001,c=1e3*a.w/400;e.save(),e.translate(1e3*a.x,1e3*a.y),e.rotate(a.rot);let p=Math.max(.52,Math.min(1,a.lift/(t===1?.79:.5)));if(e.scale(c*(t===1?1.17:t===4?1.14:1.065)*(1-.14*a.yaw**2),c),e.translate(-a.yaw*19,Math.max(-31,Math.min(16,(.36-a.tilt)*80))-(t===1?54:t===3?32:77)*p),t===3)e.translate(150-26*a.yaw,-30),e.rotate(.35+.08*a.yaw),e.drawImage(o,-164,-85,308,197),Y(e,-9,2,4+4*a.blink);else{if(e.scale(1,p),t===2)for(let i=0;i<26;i++){let y=s*.32+i*.24166,u=Math.sin(y),w=Math.cos(y)*256;if(u<0&&Math.abs(w)<204)continue;let l=-28+u*58+w*.095;i%4===0?Y(e,w,l,7+2*Math.sin(s*3+i)):D(e,w,l,2.4+u*.9,"#fffadc")}let d=t===4?1.02:1;e.translate(0,t===1?-253:t===2?-231:-216);let f=600*d;for(let i=0;i<20;i++){let y=l=>f*(l-.5+a.yaw*.2*l*(1-l)),u=i/20,w=(i+1)/20;e.globalAlpha=1-Math.max(0,(u-.5)*a.yaw*2)*.58,e.drawImage(o,i*60,0,60,768,y(u),0,y(w)-y(u)+.37,384*d)}if(e.globalAlpha=1,t===1&&Y(e,446,175,5+6*a.blink),t===4)for(let i=0;i<4;i++)Y(e,112+125*i,181+Math.abs(i-1.5)*24,3+2*Math.cos(2*s+i))}e.restore(),Me(e,a.l,a.v,c,t,-1,a,s),Me(e,a.r,a.b,c,t,1,a,s)}function Ce(e,t,a,r){let o=J[a+5];e.save(),e.scale(1.5,1.5),o?.naturalWidth?e.drawImage(o,0,0,1e3,1220):(e.fillStyle="#fffcf8",e.fillRect(0,0,1e3,1220)),e.drawImage(t,52,52,896,896);let s=o?.naturalWidth&&(a===1||a===3),c=e.createLinearGradient(322,1035,660,1145);(s?["#d5ad81","#ffffe6","#e1bd90","#fff6cf"]:["#855131","#bb8653","#965232","#75442b"]).forEach((f,i)=>c.addColorStop(i/3,f)),e.textAlign="center",e.textBaseline="middle",e.font=r?'500 42px "Kaiti SC","Songti SC",serif':"74px Noel,Georgia";let p=[1089,1102,1083,1107,1080][a],d=r||["Joyeux No\xEBl","Joyeux No\xEBl","My Melody","Douce nuit",""][a];d&&(e.fillStyle=s?"#240d203d":"#fffaf1",e.fillText(d,500,p+1.6,523),e.fillStyle=s?c:r?ye[a][1]:a===2?"#94324e":c,e.fillText(d,500,p,523)),a<4&&(e.fillStyle=c,e.font="italic 24px Georgia",e.fillText("dyi1",500,1152),e.fillRect(406,1150,45,1),e.fillRect(549,1150,45,1)),e.restore()}var n=e=>document.getElementById(e),g=document.querySelector("video"),R=n("face"),fe=n("decor"),ue=fe.getContext("2d"),Xe=n("finder"),Te=(e,t=e)=>Object.assign(document.createElement("canvas"),{width:e,height:t});var qe=e=>new Promise(t=>setTimeout(t,e)),ze=matchMedia("(prefers-reduced-motion:reduce)"),x,G="user",E=0,be=0,W=0,S=0,H=!0,C=!1,de=!1,X,Ie,te=null,he="",K=Ee(e=>{E&&x&&!C&&(he!==e||!e&&!n("msg").hidden)&&(he=e,T(e,0))}),V,me,N=0,ae,ve=Te(1440),Ue=Te(1500,1830),Qe=document.fonts.load("64px Noel").catch(()=>{}),M=()=>x===g;function je(){let e=R.getContext("webgl",{antialias:!1,alpha:!1,depth:!1,preserveDrawingBuffer:!0});if(!e){n("beauty").hidden=!0;let i=R.getContext("2d");return(y,u,w,l,k)=>{i.setTransform(k?-1:1,0,0,1,k?R.width:0,0),i.drawImage(y,u,w,l,l,0,0,R.width,R.width)}}let t=e.createProgram();function a(i,y){let u=e.createShader(i);if(e.shaderSource(u,y),e.compileShader(u),!e.getShaderParameter(u,e.COMPILE_STATUS))throw Error(e.getShaderInfoLog(u));e.attachShader(t,u)}a(e.VERTEX_SHADER,"attribute vec2 pos;varying vec2 vUv;void main(){gl_Position=vec4(pos,0.,1.);vUv=vec2(.5+.5*pos.x,.5-.5*pos.y);}"),a(e.FRAGMENT_SHADER,`precision highp float;
-
-uniform sampler2D uTex;
-uniform vec4 uMap; uniform vec2 uTexel; uniform float uBeauty,uRadius;
-varying vec2 vUv;
-float skin(vec3 c){
-  float l=dot(c,vec3(.299,.587,.114));
-  vec2 uv=vec2(c.b-l,c.r-l)*vec2(.564,.713)+.5;
-  vec2 m=smoothstep(vec2(.25,.492),vec2(.34,.54),uv)*(1.-smoothstep(vec2(.494,.66),vec2(.54,.727),uv));
-  return m.x*m.y*smoothstep(.045,.17,l)*(1.-smoothstep(.89,1.,l));
+<script>const data={"web":true,"tracker":"lens/portrait.js?v=sleigh1","window":[84,99,940,1141],"jewels":"lens/star-sugar.png","paper":"lens/sleigh.png"};
+const $=s=>document.querySelector(s),frame=$('#frame'),fx=$('#fx'),video=$('video'),base=frame.getContext('2d',{alpha:false}),g=fx.getContext('2d'),W=frame.width,H=frame.height;
+const canvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h}),small=canvas(320,400),scan=small.getContext('2d',{alpha:false}),soft=canvas(168,210),sm=soft.getContext('2d');
+const clamp=(n,min,max)=>Math.max(min,Math.min(max,n)),dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+const bytes=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0)),url=(blob,type)=>URL.createObjectURL(new Blob([blob],{type}));
+async function load(src){let i=new Image();i.src=src;await i.decode();return i}
+let source,bare,jewels,worker,detector,ready=false,inflight=false,epoch=0,stillDone=false,checking=false,points,blinkAt=-5000,open=true,peak=.29,lastSeen=0,lastSample=0,lastFrame=-1,stream,ticket=0,saved,modeName='示例照片';
+const status=s=>{if($('#status').textContent!==s)$('#status').textContent=s};
+function track(){
+ if(data.web){trackLocal();return}
+ const script=atob(data.tracker),defs={wasmLoaderPath:url(bytes(data.loader),'text/javascript'),wasmBinaryPath:url(bytes(data.wasm),'application/wasm')};
+ let fallback=false;
+ const main=async()=>{
+ if(fallback)return;fallback=true;worker?.terminate();worker=null;
+ try{self.runtime=defs;self.faceData=bytes(data.model);
+ const tag=document.createElement('script');tag.textContent=script;document.head.append(tag);
+ detector=await window.loadPortraitTracker();ready=true}catch(e){console.error(e);status('识别不可用，请换新版浏览器再试')}
+ };
+ try{
+ if(!window.OffscreenCanvas||!window.createImageBitmap)return main();
+ const js='const bytes='+bytes.toString()+';const url='+url.toString()+';self.runtime={wasmLoaderPath:url(bytes("'+data.loader+'"),"text/javascript"),wasmBinaryPath:url(bytes("'+data.wasm+'"),"application/wasm")};self.faceData=bytes("'+data.model+'");'+script;
+ worker=new Worker(url(js,'text/javascript'));
+ worker.onerror=()=>{inflight=false;ready=false;main()};
+ worker.onmessage=({data:m})=>{if(m.ready){ready=true;return}inflight=false;if(m.error){console.warn(m.error);ready=false;return main()}if(m.id===epoch)receive(m.points)}
+ }catch{main()}
 }
-void main(){
-  vec2 uv=uMap.xy*vUv+uMap.zw;
-  vec3 c=texture2D(uTex,uv).rgb;
-  float strength=abs(uBeauty);
-  if(strength<.001){gl_FragColor=vec4(c,1.);return;}
-  vec3 mean=c;float total=1.;
-  for(int i=0;i<14;i++){
-    float a=float(i)*2.399963, r=sqrt((float(i)+.4)/14.);
-    vec3 p=texture2D(uTex,uv+vec2(cos(a),sin(a))*uTexel*r*uRadius).rgb;
-    vec3 d=p-c;
-    float w=exp(-dot(d,d)*68.)*(1.-.54*r);
-    mean+=p*w;total+=w;
+function receive(pts){dirty=true;
+ const now=performance.now();stillDone=true;
+ if(!pts){if(source!==video||now-lastSeen>150){points=null;open=true;status('请把脸移入画面')}return}
+ status('');lastSeen=now;
+ let p=pts.map(([x,y,z])=>[x*W,y*H,z*W]);
+ let aperture=(dist(p[17],p[18])/dist(p[4],p[6])+dist(p[19],p[20])/dist(p[5],p[7]))/2;
+ if(source===video){
+ peak=clamp(Math.max(aperture,peak*.991),.18,.48);
+ if(aperture>peak*.72)open=true;
+ if(open&&aperture<peak*.56&&now-blinkAt>530){blinkAt=now;open=false}
+ if(points){const gain=clamp(.38+dist(p[10],points[10])/34,.38,.98);p=p.map((v,i)=>v.map((a,k)=>points[i][k]+(a-points[i][k])*gain))}
+ }
+ points=p;
+}
+async function detect(now){
+ if(!ready||inflight||now-lastSample<(worker?34:78)||source!==video&&stillDone)return;
+ lastSample=now;inflight=true;let token=epoch;
+ scan.drawImage(frame,0,0,320,400);
+ try{if(worker){const img=await createImageBitmap(small);if(worker){worker.postMessage({image:img,id:token},[img]);return}img.close()}
+ if(detector&&token===epoch)receive(detector(small))
+ }catch(e){console.warn(e);status('人脸识别未启动')}inflight=false
+}
+function drawBase(){
+ const live=source===video,w=live?video.videoWidth:source.width,h=live?video.videoHeight:source.height;if(!w||!h)return;
+ const r=Math.max(W/w,H/h)*(source===bare?1.19:1);base.setTransform(live?-1:1,0,0,1,live?W:0,0);
+ base.drawImage(source,(W-w*r)/2,(H-h*r)/2,w*r,h*r);base.resetTransform();
+ if(!renderTone)sm.drawImage(frame,0,0,soft.width,soft.height);lastFrame=live?video.currentTime:1
+}
+function jewel(k,x,y,size,ang=0){
+ g.save();g.translate(x,y);g.rotate(ang);const n=jewels.width/2,m=jewels.height/2;
+ g.drawImage(jewels,n*(k%2),m*(k>>1),n,m,-size/2,-size/2,size,size);g.restore()
+}
+function glow(x,y,r,hue,ratio=1){
+ g.save();g.translate(x,y);g.scale(1,ratio);let grad=g.createRadialGradient(0,0,0,0,0,r);
+ grad.addColorStop(0,hue);grad.addColorStop(1,hue.slice(0,7)+'00');g.fillStyle=grad;g.fillRect(-r,-r,r*2,r*2);g.restore()
+}
+function spark(x,y,s){
+ glow(x,y,s,'#ffdd9b8a');g.fillStyle='#fffef4';g.beginPath();g.moveTo(x,y-s);
+ for(let i=0;i<4;i++){let a=i*Math.PI/2;g.quadraticCurveTo(x+.13*s*(Math.cos(a)+Math.sin(a)),y+.13*s*(Math.sin(a)-Math.cos(a)),x+s*Math.cos(a),y+s*Math.sin(a))}g.fill()
+}
+function makeup(p){
+ const r=dist(p[2],p[3]);
+ g.save();g.globalAlpha=preset.blush;
+ for(let i of [8,9])glow(p[i][0],p[i][1],r*.16,'#ff5473b5',.62);
+ glow(...p[10].slice(0,2),r*.072,'#fa686677');g.restore()
+}
+function overlay(now){
+ g.resetTransform();g.clearRect(0,0,W,H);if(!points)return;
+ const p=points;makeup(p);
+ const t=now*.001,u=clamp((now-blinkAt)/900,0,1),b=Math.sin(u*Math.PI);
+ const a=p[4],z=p[5],angle=Math.atan2(z[1]-a[1],z[0]-a[0]),w=Math.max(dist(p[2],p[3]),dist(a,z)*1.48),x=(a[0]+z[0])/2,y=(a[1]+z[1])/2;
+ const yaw=clamp(((p[10][0]-x)*Math.cos(angle)+(p[10][1]-y)*Math.sin(angle))/w*2,-.62,.62);
+ const pos=(x,y,s)=>{g.translate(x,y);g.rotate(angle);g.scale(s,s)};
+ g.save();
+ pos((p[2][0]+p[3][0])/2,y,w);
+ const poses=[[0,.62,-.53,.38],[1,-.58,-.43,.205],[3,-.62,.17,.14],[2,.62,.25,.21]];
+ for(let [k,dx,dy,s] of poses){
+ const side=Math.sign(dx),depth=side*yaw,phase=t*1.95+k*1.7;
+ dx+=.048*Math.sin(phase)+.085*yaw+side*b*.07;dy+=.053*Math.cos(phase)-.08*b;
+ jewel(k,dx,dy,s*(1+depth*.36+b*.13),.15*side+Math.sin(phase)*.09+b*side*.18);
+ spark(dx-.26*s,dy-.28*s,.02+.015*Math.sin(phase)+.02*b)
+ }
+ for(let j=0;j<6;j++)glow(-.53+j*.058,-.6-j*.036+.012*Math.sin(t*2+j),.013,'#fff5cdff')
+ g.restore();
+ if(u<1){g.save();pos(x,y,w);g.globalAlpha=Math.min(1,4*(1-u));
+ for(let j=0;j<12;j++){let side=j%2?-1:1,dx=side*(.28+.07*(j%5)+u*.22),dy=.21-.092*(j%4)-u*(.51+.18*(j%3));
+ if(j%3===0)jewel(1,dx,dy,.095*b,side*u*.6);else spark(dx,dy,(.018+j%4*.008)*b)}
+ g.restore()}
+}
+let dirty=true,prev=0;
+function loop(now){
+ requestAnimationFrame(loop);
+ if(checking||document.hidden||!source)return;
+ if(source===video&&video.readyState<2)return;
+ const update=lastFrame===-1||source===video&&video.currentTime!==lastFrame;
+ if(update)drawBase();
+ if(source===video&&points&&now-lastSeen>480){points=null;status('请把脸移入画面')}
+ detect(now);
+ if(update||dirty||toneDirty){previewLook();toneDirty=false}
+ if(update||dirty||source===video||now-prev>30||now-blinkAt<960){overlay(now);prev=now;dirty=false}
+ $('#shutter').disabled=!points||tone.hidden;
+}
+function stop(){ticket++;stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;$('#camera').textContent='开启自拍'}
+function set(src,name){
+ if(!src){source=null;epoch++;points=null;frame.hidden=tone.hidden=fx.hidden=true;$('#shutter').disabled=true;$('#mode').textContent='前置自拍';status('开启自拍或选择照片');return}
+ frame.hidden=fx.hidden=false;source=src;epoch++;lastFrame=-1;points=null;dirty=true;peak=.29;open=true;stillDone=false;blinkAt=-5000;modeName=name;$('#mode').textContent=name;status('正在定位人脸')}
+
+fx.onclick=()=>{if(points)blinkAt=performance.now()};
+$('#camera').onclick=async()=>{
+ if(stream){stop();set(bare,'示例照片');return}
+ const token=++ticket;status('等待相机权限');
+ try{
+ const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'user',width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}}});
+ if(token!==ticket){s.getTracks().forEach(t=>t.stop());return}
+ stream=s;video.srcObject=s;await video.play();if(token!==ticket)return;
+ set(video,'前置自拍');$('#camera').textContent='关闭自拍'
+ }catch{if(token!==ticket)return;stop();status('无法开启相机，可选照片试拍')}
+};
+$('#upload').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{
+ const file=e.target.files?.[0];if(!file)return;let uri=URL.createObjectURL(file);
+ try{const pic=await load(uri);stop();set(pic,'相册照片')}catch{status('请换一张能打开的照片')}finally{URL.revokeObjectURL(uri);e.target.value=''}
+};
+// Capture and saving are handled by paper.js.
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&stream){stop();set(bare,'示例照片')}});
+window.addEventListener('pagehide',()=>stop());
+
+// Camera look is applied to an untouched, mirrored capture. Tracking reads that same capture.
+const tone=$('#tone');
+const preset=Object.freeze({look:.75,skin:.44,lift:.24,blush:.26,warm:.05,slim:.010});
+let toneDirty=true,renderTone;
+// Side anchors track the jaw. Ease the contour correction out on profile views.
+function jawGeometry(p){
+ const width=dist(p[2],p[3])||1,ax=(p[3][0]-p[2][0])/width,ay=(p[3][1]-p[2][1])/width;
+ const yaw=Math.abs((p[10][0]-(p[2][0]+p[3][0])*.5)*ax+(p[10][1]-(p[2][1]+p[3][1])*.5)*ay)/width;
+ const push=width*preset.slim*clamp((.32-yaw)/.19,0,1);
+ const centers=[21,22].map(i=>[0,1].map(j=>p[i][j]*.6+p[i+2][j]*.4));
+ return {ax,ay,push,centers,width};
+}
+let patch;
+function fallbackJaw(ctx,p){
+ const {centers,push,ax,ay,width}=jawGeometry(p);
+ if(push<.1)return;
+ patch ||=canvas(192,192);
+ const h=patch.getContext('2d');
+ const fade=h.createRadialGradient(96,96,0,96,96,96);
+ fade.addColorStop(0,'#fff');fade.addColorStop(.5,'#ffffff80');fade.addColorStop(1,'#fff0');
+ const sx=width*.38,sy=width*.55;
+ centers.forEach(([x,y],i)=>{
+  const offset=push*(i?1:-1);
+  h.clearRect(0,0,192,192);h.save();
+  h.translate(96,96);h.scale(192/sx,192/sy);h.rotate(-Math.atan2(ay,ax));
+  h.drawImage(tone,-x-ax*offset,-y-ay*offset);h.restore();
+  h.globalCompositeOperation='destination-in';h.fillStyle=fade;h.fillRect(0,0,192,192);h.globalCompositeOperation='source-over';
+  ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(ay,ax));ctx.drawImage(patch,-sx/2,-sy/2,sx,sy);ctx.restore()
+ })
+}
+function previewLook(){
+ tone.hidden=checking;
+ if(tone.hidden)return;
+ if(renderTone)renderTone(points);
+ else{
+  const ctx=tone.getContext('2d');
+  if(!ctx)return;
+  ctx.filter='brightness('+(1+preset.lift*.1)+') contrast('+(1-preset.look*.055)+')';
+  ctx.drawImage(frame,0,0);
+  ctx.filter='none';
+  if(points){
+   const p=points,r=dist(p[2],p[3]);
+   ctx.save();ctx.beginPath();ctx.ellipse(p[10][0],p[10][1]-.16*r,.43*r,.51*r,0,0,Math.PI*2);ctx.clip();
+   ctx.globalAlpha=preset.skin*.4;ctx.drawImage(soft,0,0,W,H);ctx.globalAlpha=Math.abs(preset.warm)*.085;ctx.fillStyle=preset.warm>0?'#ff994d':'#83caff';ctx.fillRect(0,0,W,H);ctx.restore();fallbackJaw(ctx,p)
   }
-  mean/=total;
-  float m=skin(c)*strength*smoothstep(2.5,8.,total);
-  bool warm=uBeauty<0.;
-  vec3 result=mix(c,mean,(warm?.48:.72)*m);
-  vec3 lift=warm?vec3(.148,.078,-.009):vec3(.135,.094,.115);
-  result+=lift*result*(1.-result)*(m*1.55+strength*.21);
-  gl_FragColor=vec4(clamp(result,0.,1.),1.);
-}`),e.linkProgram(t),e.useProgram(t);let r=e.createBuffer();e.bindBuffer(e.ARRAY_BUFFER,r),e.bufferData(e.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),e.STATIC_DRAW);let o=e.getAttribLocation(t,"pos");e.vertexAttribPointer(o,2,e.FLOAT,!1,0,0),e.enableVertexAttribArray(o),e.bindTexture(e.TEXTURE_2D,e.createTexture());for(let i of[e.TEXTURE_WRAP_S,e.TEXTURE_WRAP_T])e.texParameteri(e.TEXTURE_2D,i,e.CLAMP_TO_EDGE);e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MIN_FILTER,e.LINEAR);let s=i=>e.getUniformLocation(t,i),c=s("uMap"),p=s("uBeauty"),d=s("uTexel"),f=s("uRadius");return(i,y,u,w,l,k,I)=>{e.viewport(0,0,R.width,R.height),e.texImage2D(e.TEXTURE_2D,0,e.RGBA,e.RGBA,e.UNSIGNED_BYTE,i),e.uniform4f(c,(l?-1:1)*w/k,w/I,(y+(l?w:0))/k,u/I),e.uniform2f(d,1/k,1/I),e.uniform1f(p,+n("soft").value/100),e.uniform1f(f,w*.005),e.drawArrays(e.TRIANGLES,0,3)}}var _e=je();R.onwebglcontextrestored=()=>{_e=je(),ge()};function T(e,t=2600){clearTimeout(Ie),n("msg").hidden=!e,n("msg").textContent=e,t&&(Ie=setTimeout(()=>n("msg").hidden=!0,t))}function q(){K.reset(),te=null,he="",ue.clearRect(0,0,1e3,1e3),E&&x?(T("\u6B63\u5728\u5B9A\u4F4D\u4EBA\u8138\u2026",0),K.retry()):T("")}var Fe=()=>Math.max(480,Math.min(960,Math.round(Xe.clientWidth*(devicePixelRatio||1))));function ge(e=Fe()){if(!x||M()&&g.readyState<2)return;e!==R.width&&(R.width=R.height=e);let t=M()?g.videoWidth:x.naturalWidth||x.width,a=M()?g.videoHeight:x.naturalHeight||x.height,r=Math.min(t,a);r&&_e(x,(t-r)/2,(a-r)/2,r,M()&&G==="user",t,a)}var Pe=0,ne=!0,ke=0;function xe(e){let t=Fe();fe.width!==t&&(fe.width=fe.height=t),ue.setTransform(t/1e3,0,0,t/1e3,0,0),ue.clearRect(0,0,1e3,1e3),!(!E||!te)&&(ke=ze.matches?0:e,we(ue,E,te,ke))}function Oe(e){!H||C||(X=requestAnimationFrame(Oe),!(document.hidden||e-Pe<32)&&(Pe=e,(M()||ne)&&(ge(),ne=!1),E&&(te=K.read(e,R,M()?g.currentTime:null),xe(e))))}function re(){cancelAnimationFrame(X),ne=!0,X=requestAnimationFrame(Oe)}function ie(){g.srcObject?.getTracks().forEach(e=>e.stop()),g.srcObject=null}function Be(){H=!1,S++,cancelAnimationFrame(X),ie(),K.dispose(),clearTimeout(ae),V&&URL.revokeObjectURL(V),parent!==window?parent.postMessage("close-photo",location.origin):location.href="./"}function De(e){x=e,q(),ge(),re(),n("shutter").disabled=!1,n("denied").hidden=!0}async function _(){let e=++S;ie(),x=null,q(),cancelAnimationFrame(X),n("denied").hidden=!0,n("shutter").disabled=!0,T("\u6B63\u5728\u8FDE\u63A5\u76F8\u673A\u2026",0);try{let t=await navigator.mediaDevices.getUserMedia({audio:!1,video:{facingMode:{ideal:G},width:{ideal:1440},height:{ideal:1440},frameRate:{ideal:30,max:30}}});if(e!==S||!H){t.getTracks().forEach(a=>a.stop());return}g.srcObject=t,await g.play(),e===S&&(G=t.getVideoTracks()[0]?.getSettings?.().facingMode||G,De(g))}catch{if(e!==S)return;ie(),T(""),n("denied").hidden=!1}}n("camBack").onclick=Be;addEventListener("pagehide",()=>{H=!1,S++,ie(),K.dispose()});n("enable").onclick=()=>{G="user",_()};n("choose").onclick=()=>n("pickPhoto").click();n("openFile").onclick=()=>n("pickPhoto").click();n("pickPhoto").onchange=async e=>{let t=e.target.files[0];if(!t)return;let a=URL.createObjectURL(t);e.target.value="";let r=new Image;r.src=a;try{if(await r.decode(),!H)return;let o=Math.min(1800,r.width,r.height),s=Te(o),c=Math.min(r.width,r.height);s.getContext("2d").drawImage(r,(r.width-c)*.5,(r.height-c)*.5,c,c,0,0,o,o),++S,ie(),De(s)}catch{T("\u8BF7\u6362\u4E00\u5F20\u53EF\u8BFB\u53D6\u7684\u7167\u7247")}finally{URL.revokeObjectURL(a)}};n("reverse").onclick=()=>{M()&&(G=G==="user"?"environment":"user"),_()};n("timer").onclick=()=>{W=W===0?3:W===3?5:0,n("timer").innerHTML=W?W+" \u79D2":Ye};var Ye=n("timer").innerHTML;n("beauty").onclick=()=>{n("range").hidden=!n("range").hidden};n("soft").oninput=()=>{document.querySelector("output").textContent=n("soft").value,ne=!0};document.addEventListener("pointerdown",e=>{e.target.closest("#range,#beauty")||(n("range").hidden=!0)});function We(e,t,a){let r=n(e);t.forEach(([o,s,c],p)=>{let d=document.createElement("button");d.innerHTML="<i></i>"+o,Se(d.firstChild,e,p),d.setAttribute("aria-pressed",String(!p)),d.onclick=()=>{for(let f of r.children)f.setAttribute("aria-pressed",String(f===d));a(p)},r.append(d)})}We("effects",Ae,e=>{let t=E;E=e,(!E||!t)&&q(),E&&ce(e).then(()=>xe(performance.now())),xe(performance.now())});n("align").onclick=()=>{x?E?q():T("\u9009\u62E9\u4E00\u6B3E\u5934\u9970\u5373\u53EF\u81EA\u52A8\u8DDF\u968F"):_()};async function Re(){clearTimeout(ae);let e=++N;if(n("save").disabled=!0,await Qe,e!==N)return;let t=await ce(be,!0);if(e===N){if(!t){n("status").textContent="\u76F8\u7EB8\u672A\u8F7D\u5165\uFF0C\u8BF7\u91CD\u8BD5",n("save").disabled=!1,n("camui").inert=!1,n("shot").hidden&&(C=!1,M()&&(g.srcObject?.getVideoTracks().forEach(a=>a.enabled=!0),g.play().catch(_)),re(),T("\u76F8\u7EB8\u672A\u8F7D\u5165\uFF0C\u8BF7\u91CD\u8BD5"));return}Ce(Ue.getContext("2d"),ve,be,n("caption").value.trim()),Ue.toBlob(async a=>{if(e!==N)return;if(n("camui").inert=!1,T(""),!a){n("status").textContent="\u8BF7\u91CD\u8BD5",n("save").disabled=!1,n("shot").hidden&&(C=!1,M()&&(g.srcObject?.getVideoTracks().forEach(s=>s.enabled=!0),g.play().catch(_)),re(),T("\u672A\u80FD\u751F\u6210\u76F8\u7247\uFF0C\u8BF7\u91CD\u8BD5"));return}let r=URL.createObjectURL(a),o=new Image;if(o.src=r,await o.decode().catch(()=>{}),e!==N){URL.revokeObjectURL(r);return}V&&URL.revokeObjectURL(V),V=r,me=a,n("shotImg").src=r,n("status").textContent="",n("save").disabled=!1,n("shot").hidden=!1,n("camui").hidden=!0},"image/jpeg",.96)}}We("films",ye,e=>{be=e,Re()});n("caption").onkeydown=e=>{e.key==="Enter"&&e.target.blur()};n("caption").oninput=()=>{N++,n("save").disabled=!0,clearTimeout(ae),ae=setTimeout(Re,120)};n("shutter").onclick=async()=>{if(!x||C||de)return;if(E&&!te&&!W){T(he||"\u8BF7\u5148\u5C06\u8138\u79FB\u5165\u753B\u9762",0);return}de=!0,n("range").hidden=!0,T("");let e=S;for(let r=W;r>0&&(n("count").textContent=r,await qe(1e3),S===e);r--);if(n("count").textContent="",de=!1,!H||e!==S||!x)return;C=!0,cancelAnimationFrame(X);let t=ve.getContext("2d");ge(1440),t.drawImage(R,0,0);let a=E;if(Ne(),n("camui").inert=!0,T("\u6B63\u5728\u51B2\u5370\u2026",0),a){let[r,o]=await Promise.all([K.still(ve),ce(a)]);if(!H)return;if(!r||!o){C=!1,n("camui").inert=!1,q(),M()&&(g.srcObject?.getVideoTracks().forEach(s=>s.enabled=!0),g.play().catch(_)),re(),T(o?"\u8BF7\u7B49\u5934\u9970\u8D34\u5408\u4EBA\u8138\u540E\u518D\u62CD":"\u5934\u9970\u672A\u8F7D\u5165\uFF0C\u8BF7\u91CD\u8BD5",2100);return}t.save(),t.scale(1.44,1.44),we(t,a,r,ke),t.restore()}n("caption").value="",n("status").textContent="",Re()};function Ne(){M()&&(g.pause(),g.srcObject?.getVideoTracks().forEach(e=>e.enabled=!1))}n("recent").onclick=()=>{!me||de||C||(C=!0,cancelAnimationFrame(X),Ne(),n("camui").hidden=!0,n("shot").hidden=!1)};n("retake").onclick=()=>{if(n("save").disabled){n("status").textContent="\u6B63\u5728\u51B2\u5370\u2026";return}n("recent").hidden=!1,n("recent").firstChild.src=V,clearTimeout(ae),N++,C=!1,n("shot").hidden=!0,n("camui").hidden=!1,q(),M()&&(g.srcObject?.getVideoTracks().forEach(e=>e.enabled=!0),g.play().catch(_)),re()};n("save").onclick=async()=>{let e=new File([me],"dyi1-noel.jpg",{type:me.type});try{if(navigator.maxTouchPoints&&navigator.canShare?.({files:[e]})){await navigator.share({files:[e]});return}let t=document.createElement("a");t.href=V,t.download=e.name,t.click()}catch(t){t.name!=="AbortError"&&(n("status").textContent="\u957F\u6309\u7167\u7247\u4FDD\u5B58")}};document.onkeydown=e=>{e.key==="Escape"&&(n("shot").hidden?Be():n("retake").click())};addEventListener("resize",()=>ne=!0);q();parent.postMessage("photo-ready",location.origin);_();})();
+ }
+}
+function makeTone(){
+ const gl=tone.getContext('webgl',{alpha:false,antialias:false,depth:false,preserveDrawingBuffer:true});
+ if(!gl)return;
+ const program=gl.createProgram();
+ function add(type,s){
+  const h=gl.createShader(type);gl.shaderSource(h,s);gl.compileShader(h);
+  if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));
+  gl.attachShader(program,h)
+ }
+ add(gl.VERTEX_SHADER,'attribute vec2 v;varying vec2 uv;void main(){gl_Position=vec4(v,0.,1.);uv=vec2(.5+.5*v.x,.5-.5*v.y);}');
+ add(gl.FRAGMENT_SHADER,`
+ precision highp float;
+ varying vec2 uv;
+ uniform sampler2D tex;
+ uniform vec2 size,axis;
+ uniform vec4 head,levels;
+ uniform vec4 jaw;
+ uniform float shift;
+ uniform vec3 leftEye,rightEye,lips;
+ float protect(vec2 xy,vec3 feature){
+  vec2 d=xy-feature.xy;
+  return smoothstep(.65,1.15,length(vec2(dot(axis,d),dot(vec2(-axis.y,axis.x),d)*1.82)/max(feature.z,.1)));
+ }
+ vec4 tap(vec2 p,vec3 c){
+  vec3 a=texture2D(tex,p).rgb;
+  vec3 d=a-c;
+  float k=1./(1.+dot(d,d)*62.);
+  return vec4(a*k,k);
+ }
+ void main(){
+
+  vec2 xy=uv*size,d=xy-head.xy;
+  vec2 q=vec2(dot(d,axis),dot(d,vec2(-axis.y,axis.x)))/max(head.zw,vec2(1.));
+  vec2 sampleUV=uv;
+  if(head.z>0. && shift>0.){
+   vec2 perp=vec2(-axis.y,axis.x);
+   vec2 dl=xy-jaw.xy,dr=xy-jaw.zw;
+   vec2 radius=head.z*vec2(.38,.55);
+   float lDist=length(vec2(dot(dl,axis),dot(dl,perp))/radius);
+   float rDist=length(vec2(dot(dr,axis),dot(dr,perp))/radius);
+   float side=smoothstep(0.,1.,lDist)-smoothstep(0.,1.,rDist);
+   sampleUV+=axis*shift*side*protect(xy,lips)/size;
+  }
+  vec3 c=texture2D(tex,sampleUV).rgb;
+  float f=head.z>0.?1.-smoothstep(.68,1.04,length(q)):0.;
+  float mask=f*protect(xy,leftEye)*protect(xy,rightEye)*protect(xy,lips);
+  float l=dot(c,vec3(.299,.587,.114));
+  mask*=smoothstep(.05,.29,l)*(1.-smoothstep(.85,1.,l));
+  if(mask>.001 && levels.y>0.){
+   vec2 px=clamp(head.z*.017,1.4,6.)/size;
+   vec2 a=vec2(px.x,0.),b=vec2(0.,px.y),e=px*.48,h=vec2(e.x,-e.y);
+   vec4 sum=vec4(c,1.)+tap(sampleUV+a,c)+tap(sampleUV-a,c)+tap(sampleUV+b,c)+tap(sampleUV-b,c)
+    +tap(sampleUV+e,c)+tap(sampleUV-e,c)+tap(sampleUV+h,c)+tap(sampleUV-h,c);
+   c=mix(c,sum.rgb/sum.a,levels.y*.87*mask);
+  }
+  // Single-frame highlight rolloff, open shadows and restrained chroma.
+  float k=levels.x;
+  float mid=4.*l*(1.-l);
+  c+=k*(.037*(1.-l)-.037*smoothstep(.66,.99,l)+vec3(.014,.004,-.008)*mid);
+  c=mix(c,vec3(dot(c,vec3(.299,.587,.114))),k*.053);
+  c+=vec3(.058,.01,-.071)*levels.w*mid;
+  c+=vec3(1.,.975,.96)*levels.z*mid*mask*.138;
+  gl_FragColor=vec4(clamp(c,0.,1.),1.);
+ }`);
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+ gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+ const v=gl.getAttribLocation(program,'v');gl.enableVertexAttribArray(v);gl.vertexAttribPointer(v,2,gl.FLOAT,false,0,0);
+ gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+ for(const t of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,t,gl.CLAMP_TO_EDGE);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+ const loc=n=>gl.getUniformLocation(program,n),head=loc('head'),levels=loc('levels'),axis=loc('axis'),jaw=loc('jaw'),shift=loc('shift'),eyes=[loc('leftEye'),loc('rightEye'),loc('lips')];
+ gl.uniform2f(loc('size'),W,H);gl.viewport(0,0,W,H);
+ return p=>{
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,frame);
+  gl.uniform4f(levels,preset.look,preset.skin,preset.lift,preset.warm);
+  if(p){
+   const {centers,push,ax,ay,width:r}=jawGeometry(p);
+   gl.uniform4f(jaw,...centers[0],...centers[1]);
+   gl.uniform1f(shift,push);
+   const a=p[2],b=p[3];
+   gl.uniform2f(axis,ax,ay);
+   gl.uniform4f(head,(a[0]+b[0]+p[0][0]+p[1][0])/4,(p[0][1]+p[1][1])/2,.5*r,.51*dist(p[0],p[1]));
+   [[4,6],[7,5],[13,14]].forEach(([i,j],n)=>gl.uniform3f(eyes[n],(p[i][0]+p[j][0])/2,(p[i][1]+p[j][1])/2,dist(p[i],p[j])*.68))
+  }else gl.uniform4f(head,0,0,0,0);
+  gl.drawArrays(gl.TRIANGLES,0,3)
+ }
+}
+function initLook(){try{renderTone=makeTone()}catch(e){console.warn(e);renderTone=null}toneDirty=true}
+tone.onwebglcontextlost=e=>{e.preventDefault();tone.hidden=true};
+tone.onwebglcontextrestored=initLook;
+initLook()
+
+// One paper per build. Render the complete frozen viewfinder, including the exact blink phase.
+const stock=new Image(), media=$('#photo'), result=$('#result'), back=$('#back'), save=$('#save');
+let downloadBlob=null;
+stock.src=data.paper;
+function printPhoto(picture,stock){
+ const [left,top,right,bottom]=data.window;
+ // Match the paper to the sensor aspect ratio without stretching faces.
+ const scale=1500/stock.naturalWidth;
+ const x=Math.round(left*scale),w=1500-2*x,h=Math.round(w*H/W);
+ const y=Math.round(top*scale),outH=y+h+Math.round((stock.naturalHeight-bottom)*scale);
+ const out=canvas(1500,outH),ctx=out.getContext('2d',{alpha:false});
+ ctx.fillStyle='#fff8ed';ctx.fillRect(0,0,1500,outH);
+ ctx.imageSmoothingQuality='high';
+ ctx.drawImage(stock,0,0,1024,top,0,0,1500,y);
+ ctx.drawImage(stock,0,top,1024,bottom-top,0,y,1500,h);
+ ctx.drawImage(stock,0,bottom,1024,1536-bottom,0,y+h,1500,outH-y-h);
+ ctx.drawImage(picture,x,y,w,h);
+ return out
+}
+$('#shutter').onclick=async()=>{
+ if(checking||!source||!points||tone.hidden)return;
+ if(dirty||toneDirty){previewLook();overlay(performance.now())}
+ checking=true;epoch++;ticket++;
+ const picture=canvas(W,H),ctx=picture.getContext('2d');
+ ctx.drawImage(tone,0,0);ctx.drawImage(fx,0,0);
+ back.textContent=source===video?'继续自拍':'返回取景';
+ if(source===video){stop();source=bare;modeName=bare?'示例照片':'前置自拍'}
+ $('#shutter').disabled=true;$('#upload').disabled=true;$('#camera').disabled=true;
+ status('正在冲印…');
+ try{
+  await stock.decode();
+  const output=printPhoto(picture,stock);
+  downloadBlob=await new Promise(resolve=>output.toBlob(resolve,'image/png'));
+  if(!downloadBlob)throw Error('PNG encoding failed');
+  saved=URL.createObjectURL(downloadBlob);
+  result.src=saved;await result.decode();
+  save.href=saved;save.textContent='保存照片';status('');
+  $('main').hidden=true;media.hidden=false
+ }catch(error){
+  if(saved)URL.revokeObjectURL(saved);saved=null;downloadBlob=null;
+  checking=false;set(source,modeName);status('冲印失败，请再试一次')
+ }finally{$('#upload').disabled=false;$('#camera').disabled=false}
+};
+back.onclick=()=>{
+ media.hidden=true;$('main').hidden=false;checking=false;
+ URL.revokeObjectURL(saved);saved=null;downloadBlob=null;result.removeAttribute('src');save.removeAttribute('href');
+ set(source,modeName);if(back.textContent==='继续自拍')$('#camera').click()
+};
+save.onclick=async e=>{
+ if(!downloadBlob||!saved){e.preventDefault();return}
+ if(!navigator.maxTouchPoints||!navigator.canShare)return;
+ const files=[new File([downloadBlob],save.download,{type:'image/png'})];
+ if(!navigator.canShare({files}))return;
+ e.preventDefault();
+ try{await navigator.share({files})}catch(err){if(err.name!=='AbortError')save.textContent='长按照片保存'}
+};
+
+function trackLocal(){
+ let fallback=false;
+ async function main(){
+  if(fallback)return;
+  fallback=true;worker?.terminate();worker=null;inflight=false;ready=false;
+  try{
+   const tag=document.createElement('script');tag.src=data.tracker;
+   await new Promise((ok,fail)=>{tag.onload=ok;tag.onerror=fail;document.head.appendChild(tag)});
+   detector=await window.loadPortraitTracker();ready=true
+  }catch{status('人脸识别加载失败，请重新打开')}
+ }
+ if(!window.OffscreenCanvas||!window.createImageBitmap)return main();
+ try{
+  worker=new Worker(data.tracker);
+  worker.onerror=main;
+  worker.onmessage=({data:m})=>{
+   if(m.ready){ready=true;return}
+   inflight=false;if(m.error){main();return}
+   if(m.id===epoch)receive(m.points)
+  }
+ }catch{main()}
+}
+function leave(){
+ if(checking){back.click();return}
+ stop();worker?.terminate();parent.postMessage('close-photo',location.origin)
+}
+async function startCamera(){
+ if(data.web){
+  set(null,'前置自拍');
+  if(parent!==window){
+   $('#exit').hidden=false;$('#exit').onclick=leave;
+   addEventListener('keydown',e=>{if(e.key==='Escape')leave()});
+   parent.postMessage('photo-ready',location.origin)
+  }
+  $('#camera').click();
+  jewels=await load(data.jewels)
+ }else{
+  [bare,jewels]=await Promise.all([data.bare,data.jewels].map(load));
+  set(bare,'示例照片')
+ }
+ requestAnimationFrame(loop);track()
+}
+startCamera().catch(()=>status('素材加载失败，请重新打开'))
+
 </script></html>
