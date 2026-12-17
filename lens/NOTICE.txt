@@ -3,3 +3,7 @@ Copyright The MediaPipe Authors. Apache License 2.0, see LICENSE.txt.
 https://github.com/google-ai-edge/mediapipe
 https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite
 worker.js bundles the detector with a local frame-processing adapter. The model and runtime files are unmodified.
+
+Portrait effects use Face Landmarker float16 v1 with the MediaPipe Tasks Vision runtime.
+https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+portrait.js bundles the face landmark tracker with a local frame-processing adapter.
